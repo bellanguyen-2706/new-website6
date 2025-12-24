@@ -20,6 +20,7 @@ const featuredArticles = [
     readTime: "12 min read",
     date: "Dec 2024",
     featured: true,
+    href: "/resources/insights/fund-management-software-guide",
   },
   {
     category: "Industry Trends",
@@ -28,6 +29,7 @@ const featuredArticles = [
     readTime: "10 min read",
     date: "Dec 2024",
     featured: true,
+    href: "#",
   },
   {
     category: "Private Equity",
@@ -36,6 +38,7 @@ const featuredArticles = [
     readTime: "15 min read",
     date: "Nov 2024",
     featured: true,
+    href: "#",
   },
 ]
 
@@ -123,7 +126,7 @@ export default function InsightsPage() {
             {featuredArticles.map((article, i) => (
               <Link
                 key={i}
-                href="#"
+                href={article.href}
                 className="group rounded-2xl border border-[var(--cq-stroke-primary)] bg-background overflow-hidden hover:border-[var(--cq-button-primary)]/30 hover:shadow-lg transition-all"
               >
                 <div className="aspect-[16/9] bg-gradient-to-br from-[var(--cq-button-primary)]/10 to-[var(--cq-background-brand)]/10 flex items-center justify-center">
@@ -232,7 +235,12 @@ export default function InsightsPage() {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            <Button variant="outline" size="lg" className="h-14 px-10 text-lg border-white/20 text-white hover:bg-white/10" asChild>
+            <Button
+              variant="outline"
+              size="lg"
+              className="h-14 px-10 text-lg border-white/20 text-white bg-transparent hover:bg-white/10 hover:text-white"
+              asChild
+            >
               <Link href="/contact">
                 Book a demo
               </Link>
@@ -252,9 +260,30 @@ export default function InsightsPage() {
               </p>
             </div>
             {[
-              { title: "Product", links: ["Investor Database", "Memo Generator", "Data Rooms", "Pricing"] },
-              { title: "Company", links: ["About", "Blog", "Careers", "Contact"] },
-              { title: "Resources", links: ["Insights", "Glossary", "Database", "Handbook"] },
+              {
+                title: "Product",
+                links: [
+                  { label: "Memo Generation", href: "/product/memo-generation" },
+                  { label: "Due Diligence", href: "/product/due-diligence" },
+                  { label: "Pricing", href: "/pricing" },
+                ]
+              },
+              {
+                title: "Company",
+                links: [
+                  { label: "About", href: "/company" },
+                  { label: "Contact", href: "/contact" },
+                ]
+              },
+              {
+                title: "Resources",
+                links: [
+                  { label: "Insights", href: "/resources/insights" },
+                  { label: "Glossary", href: "/resources/glossary" },
+                  { label: "Database", href: "/resources/database" },
+                  { label: "Handbook", href: "/resources/handbook" },
+                ]
+              },
             ].map((col, i) => (
               <div key={i}>
                 <div className="font-semibold mb-4 text-sm uppercase tracking-wider text-[var(--cq-text-territory)]">
@@ -263,8 +292,11 @@ export default function InsightsPage() {
                 <ul className="space-y-3">
                   {col.links.map((link, j) => (
                     <li key={j}>
-                      <Link href="#" className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors">
-                        {link}
+                      <Link
+                        href={link.href}
+                        className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors"
+                      >
+                        {link.label}
                       </Link>
                     </li>
                   ))}
@@ -277,7 +309,7 @@ export default function InsightsPage() {
               © {new Date().getFullYear()} CQ. All rights reserved.
             </p>
             <div className="flex items-center gap-6 mt-4 md:mt-0">
-              <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
+              <Link href="/privacy-policy" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
                 Privacy Policy
               </Link>
               <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">

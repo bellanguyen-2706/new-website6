@@ -148,12 +148,18 @@ export default function ProductPage() {
               Everything you need to find investors, manage deals, and close faster — powered by AI and built specifically for fund managers.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="h-12 px-8 bg-[var(--cq-button-black)] hover:bg-[var(--cq-button-black)]/90">
-                Start for free
-                <ArrowRight className="ml-2 h-4 w-4" />
+              <Button
+                asChild
+                size="lg"
+                className="h-12 px-8 bg-[var(--cq-button-black)] hover:bg-[var(--cq-button-black)]/90"
+              >
+                <Link href="https://app.capq.ai/home/">
+                  Start for free
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
               </Button>
-              <Button variant="outline" size="lg" className="h-12 px-8">
-                Watch demo
+              <Button variant="outline" size="lg" className="h-12 px-8" asChild>
+                <Link href="/contact">Watch demo</Link>
               </Button>
             </div>
           </div>
@@ -349,12 +355,18 @@ export default function ProductPage() {
             Join hundreds of fund managers who are closing deals faster with CQ.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="h-14 px-10 text-lg bg-[var(--cq-button-primary)] hover:bg-[var(--cq-button-primary)]/90">
-              Get started for free
-              <ArrowRight className="ml-2 h-5 w-5" />
+            <Button
+              asChild
+              size="lg"
+              className="h-14 px-10 text-lg bg-[var(--cq-button-primary)] hover:bg-[var(--cq-button-primary)]/90"
+            >
+              <Link href="https://app.capq.ai/home/">
+                Get started for free
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
             </Button>
-            <Button variant="outline" size="lg" className="h-14 px-10 text-lg">
-              Talk to sales
+            <Button asChild variant="outline" size="lg" className="h-14 px-10 text-lg">
+              <Link href="/contact">Talk to sales</Link>
             </Button>
           </div>
         </div>
@@ -371,9 +383,30 @@ export default function ProductPage() {
               </p>
             </div>
             {[
-              { title: "Product", links: ["Investor Database", "Memo Generator", "Data Rooms", "Pricing"] },
-              { title: "Company", links: ["About", "Blog", "Careers", "Contact"] },
-              { title: "Resources", links: ["Documentation", "Security", "Privacy", "Terms"] },
+              {
+                title: "Product",
+                links: [
+                  { label: "Memo Generation", href: "/product/memo-generation" },
+                  { label: "Due Diligence", href: "/product/due-diligence" },
+                  { label: "Pricing", href: "/pricing" },
+                ]
+              },
+              {
+                title: "Company",
+                links: [
+                  { label: "About", href: "/company" },
+                  { label: "Contact", href: "/contact" },
+                ]
+              },
+              {
+                title: "Resources",
+                links: [
+                  { label: "Insights", href: "/resources/insights" },
+                  { label: "Glossary", href: "/resources/glossary" },
+                  { label: "Database", href: "/resources/database" },
+                  { label: "Handbook", href: "/resources/handbook" },
+                ]
+              },
             ].map((col, i) => (
               <div key={i}>
                 <div className="font-semibold mb-4 text-sm uppercase tracking-wider text-[var(--cq-text-territory)]">
@@ -382,8 +415,11 @@ export default function ProductPage() {
                 <ul className="space-y-3">
                   {col.links.map((link, j) => (
                     <li key={j}>
-                      <Link href="#" className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors">
-                        {link}
+                      <Link
+                        href={link.href}
+                        className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors"
+                      >
+                        {link.label}
                       </Link>
                     </li>
                   ))}
@@ -396,7 +432,7 @@ export default function ProductPage() {
               © {new Date().getFullYear()} CQ. All rights reserved.
             </p>
             <div className="flex items-center gap-6 mt-4 md:mt-0">
-              <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
+              <Link href="/privacy-policy" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
                 Privacy Policy
               </Link>
               <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">

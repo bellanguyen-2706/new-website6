@@ -66,7 +66,7 @@
   /* Font family definitions - Inter loaded via next/font in layout.tsx */
   :root {
     --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-    --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+    --font-serif: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   }
 
   :root {
@@ -421,6 +421,16 @@
   h2,
   h3 {
     font-family: var(--font-serif);
+    font-weight: 400;
+  }
+
+  /* Override tracking-tight for serif fonts to prevent compression */
+  .font-serif,
+  h1.font-serif,
+  h2.font-serif,
+  h3.font-serif,
+  [class*="font-serif"] {
+    font-weight: 400;
   }
 
   :focus-visible {
@@ -582,4 +592,15 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   opacity: 0.03;
   pointer-events: none;
+}
+
+/* Fix serif font letter-spacing - override tracking-tight utility */
+h1.font-serif.tracking-tight,
+h2.font-serif.tracking-tight,
+h3.font-serif.tracking-tight,
+.font-serif.tracking-tight,
+h1[class*="tracking-tight"],
+h2[class*="tracking-tight"],
+h3[class*="tracking-tight"] {
+  letter-spacing: normal !important;
 }

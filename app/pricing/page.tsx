@@ -166,7 +166,7 @@ export default function PricingPage() {
               <Sparkles className="w-3 h-3 mr-1.5" />
               Pricing
             </Badge>
-            <h1 className="font-serif text-5xl sm:text-6xl tracking-tight mb-6">
+            <h1 className="font-serif text-5xl sm:text-6xl mb-6">
               Everything you need to run your fundraise
             </h1>
             <p className="text-xl text-[var(--cq-text-secondary)] leading-relaxed mb-8">
@@ -198,7 +198,7 @@ export default function PricingPage() {
       <section className="py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-4xl tracking-tight mb-4">Choose your plan</h2>
+            <h2 className="font-serif text-4xl mb-4">Choose your plan</h2>
             <p className="text-[var(--cq-text-secondary)] max-w-2xl mx-auto">
               Start free or unlock the full power of CQ with our enterprise plan.
             </p>
@@ -226,7 +226,7 @@ export default function PricingPage() {
                 </Badge>
 
                 <div className="mb-2">
-                  <span className="font-serif text-4xl tracking-tight">{plan.price}</span>
+                  <span className="font-serif text-4xl">{plan.price}</span>
                   {plan.period && (
                     <span className="text-[var(--cq-text-territory)]">{plan.period}</span>
                   )}
@@ -377,7 +377,12 @@ export default function PricingPage() {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            <Button variant="outline" size="lg" className="h-14 px-10 text-lg border-white/20 text-white hover:bg-white/10" asChild>
+            <Button
+              variant="outline"
+              size="lg"
+              className="h-14 px-10 text-lg border-white/20 text-white bg-transparent hover:bg-white/10 hover:text-white"
+              asChild
+            >
               <Link href="/contact">
                 Talk to sales
               </Link>
@@ -397,9 +402,30 @@ export default function PricingPage() {
               </p>
             </div>
             {[
-              { title: "Product", links: ["Investor Database", "Memo Generator", "Data Rooms", "Pricing"] },
-              { title: "Company", links: ["About", "Blog", "Careers", "Contact"] },
-              { title: "Resources", links: ["Documentation", "Security", "Privacy", "Terms"] },
+              {
+                title: "Product",
+                links: [
+                  { label: "Memo Generation", href: "/product/memo-generation" },
+                  { label: "Due Diligence", href: "/product/due-diligence" },
+                  { label: "Pricing", href: "/pricing" },
+                ]
+              },
+              {
+                title: "Company",
+                links: [
+                  { label: "About", href: "/company" },
+                  { label: "Contact", href: "/contact" },
+                ]
+              },
+              {
+                title: "Resources",
+                links: [
+                  { label: "Insights", href: "/resources/insights" },
+                  { label: "Glossary", href: "/resources/glossary" },
+                  { label: "Database", href: "/resources/database" },
+                  { label: "Handbook", href: "/resources/handbook" },
+                ]
+              },
             ].map((col, i) => (
               <div key={i}>
                 <div className="font-semibold mb-4 text-sm uppercase tracking-wider text-[var(--cq-text-territory)]">
@@ -408,8 +434,11 @@ export default function PricingPage() {
                 <ul className="space-y-3">
                   {col.links.map((link, j) => (
                     <li key={j}>
-                      <Link href="#" className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors">
-                        {link}
+                      <Link
+                        href={link.href}
+                        className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors"
+                      >
+                        {link.label}
                       </Link>
                     </li>
                   ))}
@@ -422,7 +451,7 @@ export default function PricingPage() {
               © {new Date().getFullYear()} CQ. All rights reserved.
             </p>
             <div className="flex items-center gap-6 mt-4 md:mt-0">
-              <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
+              <Link href="/privacy-policy" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
                 Privacy Policy
               </Link>
               <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">

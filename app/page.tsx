@@ -46,7 +46,7 @@ export default function Page() {
             </div>
 
             {/* Main headline */}
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.1] animate-fade-up delay-100">
+            <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.1] animate-fade-up delay-100">
               Close deals{" "}
               <span className="relative inline-block">
                 <span className="relative z-10 text-[var(--cq-button-primary)]">10x faster</span>
@@ -64,16 +64,23 @@ export default function Page() {
 
             {/* CTA */}
             <div className="flex flex-wrap items-center gap-4 pt-4 animate-fade-up delay-300">
-              <Button size="lg" className="h-12 px-8 text-base font-medium bg-[var(--cq-button-black)] hover:bg-[var(--cq-button-black)]/90">
-                Start for free
-                <ArrowRight className="ml-2 h-4 w-4" />
+              <Button
+                asChild
+                size="lg"
+                className="h-12 px-8 text-base font-medium bg-[var(--cq-button-black)] hover:bg-[var(--cq-button-black)]/90"
+              >
+                <Link href="https://app.capq.ai/home/">
+                  Start for free
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
               </Button>
               <Button
+                asChild
                 variant="outline"
                 size="lg"
                 className="h-12 px-8 text-base font-medium border-[var(--cq-stroke-primary)]"
               >
-                Book a demo
+                <Link href="/contact">Book a demo</Link>
               </Button>
             </div>
 
@@ -107,7 +114,7 @@ export default function Page() {
               { value: "500+", label: "Fund Managers" },
             ].map((stat, i) => (
               <div key={i} className="text-center md:text-left">
-                <div className="font-serif text-4xl sm:text-5xl tracking-tight">{stat.value}</div>
+                <div className="font-serif text-4xl sm:text-5xl">{stat.value}</div>
                 <div className="mt-2 text-white/60 text-sm uppercase tracking-wider">{stat.label}</div>
               </div>
             ))}
@@ -123,7 +130,7 @@ export default function Page() {
           {/* Section header */}
           <div className="max-w-2xl mb-16">
             <Badge variant="secondary" className="mb-4">Platform Features</Badge>
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight mb-4">
+            <h2 className="font-serif text-4xl sm:text-5xl mb-4">
               Everything you need to raise capital
             </h2>
             <p className="text-lg text-[var(--cq-text-secondary)]">
@@ -199,7 +206,7 @@ export default function Page() {
           {/* Section header */}
           <div className="text-center max-w-2xl mx-auto mb-16">
             <Badge variant="secondary" className="mb-4">How It Works</Badge>
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight mb-4">
+            <h2 className="font-serif text-4xl sm:text-5xl mb-4">
               From signup to funded in 3 steps
             </h2>
             <p className="text-lg text-[var(--cq-text-secondary)]">
@@ -243,7 +250,7 @@ export default function Page() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <Badge variant="secondary" className="mb-4">Built For</Badge>
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight">
+            <h2 className="font-serif text-4xl sm:text-5xl">
               Trusted by alternative investment professionals
             </h2>
           </div>
@@ -282,7 +289,7 @@ export default function Page() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <Badge className="mb-4 bg-white/10 text-white border-0">Enterprise Security</Badge>
-              <h2 className="font-serif text-4xl sm:text-5xl tracking-tight mb-6">
+              <h2 className="font-serif text-4xl sm:text-5xl mb-6">
                 Your data, fully protected
               </h2>
               <p className="text-xl text-white/70 mb-8 leading-relaxed">
@@ -318,7 +325,7 @@ export default function Page() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[var(--cq-button-primary)] rounded-full blur-[200px] opacity-[0.05]" />
 
         <div className="relative mx-auto max-w-4xl px-6 text-center">
-          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight mb-6">
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl mb-6">
             Ready to transform your fundraising?
           </h2>
           <p className="text-xl text-[var(--cq-text-secondary)] mb-10 max-w-2xl mx-auto">
@@ -326,16 +333,23 @@ export default function Page() {
             Start free today — no credit card required.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="h-14 px-10 text-lg font-medium bg-[var(--cq-button-primary)] hover:bg-[var(--cq-button-primary)]/90">
-              Get started for free
-              <ArrowRight className="ml-2 h-5 w-5" />
+            <Button
+              asChild
+              size="lg"
+              className="h-14 px-10 text-lg font-medium bg-[var(--cq-button-primary)] hover:bg-[var(--cq-button-primary)]/90"
+            >
+              <Link href="https://app.capq.ai/home/">
+                Get started for free
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
             </Button>
             <Button
+              asChild
               variant="outline"
               size="lg"
               className="h-14 px-10 text-lg font-medium border-[var(--cq-stroke-primary)]"
             >
-              Talk to sales
+              <Link href="/contact">Talk to sales</Link>
             </Button>
           </div>
         </div>
@@ -355,15 +369,27 @@ export default function Page() {
             {[
               {
                 title: "Product",
-                links: ["Investor Database", "Memo Generator", "Data Rooms", "Pricing"],
+                links: [
+                  { label: "Memo Generation", href: "/product/memo-generation" },
+                  { label: "Due Diligence", href: "/product/due-diligence" },
+                  { label: "Pricing", href: "/pricing" },
+                ],
               },
               {
                 title: "Company",
-                links: ["About", "Blog", "Careers", "Contact"],
+                links: [
+                  { label: "About", href: "/company" },
+                  { label: "Contact", href: "/contact" },
+                ],
               },
               {
                 title: "Resources",
-                links: ["Documentation", "Security", "Privacy", "Terms"],
+                links: [
+                  { label: "Insights", href: "/resources/insights" },
+                  { label: "Glossary", href: "/resources/glossary" },
+                  { label: "Database", href: "/resources/database" },
+                  { label: "Handbook", href: "/resources/handbook" },
+                ],
               },
             ].map((col, i) => (
               <div key={i}>
@@ -374,10 +400,10 @@ export default function Page() {
                   {col.links.map((link, j) => (
                     <li key={j}>
                       <Link
-                        href="#"
+                        href={link.href}
                         className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors"
                       >
-                        {link}
+                        {link.label}
                       </Link>
                     </li>
                   ))}
@@ -391,7 +417,7 @@ export default function Page() {
               &copy; {new Date().getFullYear()} CQ. All rights reserved.
             </p>
             <div className="flex items-center gap-6 mt-4 md:mt-0">
-              <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
+              <Link href="/privacy-policy" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
                 Privacy Policy
               </Link>
               <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">

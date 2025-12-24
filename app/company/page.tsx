@@ -11,9 +11,10 @@ import {
   MapPin,
   Shield,
   Target,
-  Twitter,
   Users,
-  Zap,
+  Briefcase,
+  TrendingUp,
+  Award,
 } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
@@ -43,94 +44,48 @@ const values = [
 ]
 
 const stats = [
-  { value: "2021", label: "Founded" },
-  { value: "50+", label: "Team members" },
-  { value: "500+", label: "Funds supported" },
-  { value: "$25B+", label: "Capital raised" },
+  { value: "2020", label: "Founded" },
+  { value: "150K+", label: "Investor Database" },
+  { value: "$1B+", label: "Investment Experience" },
+  { value: "$250M+", label: "Successful Outcomes" },
 ]
 
-const team = [
-  {
-    name: "Sarah Chen",
-    role: "Co-founder & CEO",
-    bio: "Former partner at Sequoia Capital with 15 years in venture capital.",
-    image: "/team/sarah.jpg",
-    linkedin: "#",
-    twitter: "#",
+const erikExperience = {
+  companyBuilder: {
+    title: "Company Builder - Multiple Successful Outcomes of $250m+",
+    items: [
+      "Kaizen Platform – Chief Operating Officer (IPO – $500M+ peak market cap)",
+      "Boost Media – VP Business Development (Acquired by AdLabs)",
+      "Triad Retail Media – Director of Analytics (Acquired by WPP for $300M+)",
+    ],
   },
-  {
-    name: "Michael Rodriguez",
-    role: "Co-founder & CTO",
-    bio: "Former engineering lead at Stripe. PhD in Machine Learning from MIT.",
-    image: "/team/michael.jpg",
-    linkedin: "#",
-    twitter: "#",
+  investor: {
+    title: "Investor - $1B+ in Investment Experience",
+    items: [
+      "Renn Global – Founder/CEO – $350M+ invested with $15B Japanese JV partner",
+      "Old Greenwich Capital – Executive Director – $.5B in annual M&A",
+      "Raymond James – Ops Mgr – Top 10 US firm (Welch Financial) – $129M AUM",
+      "Wells Fargo Securities – Analyst – Harvard grad top wealth team – $86M AUM",
+    ],
   },
-  {
-    name: "Emily Watson",
-    role: "Chief Product Officer",
-    bio: "Previously led product at Carta. Expert in fintech user experience.",
-    image: "/team/emily.jpg",
-    linkedin: "#",
-    twitter: "#",
+  communityBuilder: {
+    title: "Community Builder",
+    items: [
+      "Milken Institute – Young Leaders Circle",
+      "Sr Advisor – Concordia",
+      "Financial Literacy for Kids Foundation – Former Chairman & co-founder",
+      "Mentor to Student Entrepreneurship at Stanford (ASES) program",
+    ],
   },
-  {
-    name: "David Park",
-    role: "VP of Engineering",
-    bio: "Former senior engineer at Google AI. Specialist in NLP systems.",
-    image: "/team/david.jpg",
-    linkedin: "#",
-    twitter: "#",
-  },
-  {
-    name: "Amanda Foster",
-    role: "VP of Sales",
-    bio: "10+ years in enterprise SaaS sales. Previously at Salesforce.",
-    image: "/team/amanda.jpg",
-    linkedin: "#",
-    twitter: "#",
-  },
-  {
-    name: "James Liu",
-    role: "VP of Customer Success",
-    bio: "Passionate about helping customers achieve their goals. Ex-McKinsey.",
-    image: "/team/james.jpg",
-    linkedin: "#",
-    twitter: "#",
-  },
-]
+}
 
-const investors = [
-  { name: "Sequoia Capital", logo: "/investors/sequoia.svg" },
-  { name: "Andreessen Horowitz", logo: "/investors/a16z.svg" },
-  { name: "Benchmark", logo: "/investors/benchmark.svg" },
-  { name: "Ribbit Capital", logo: "/investors/ribbit.svg" },
-]
-
-const offices = [
-  {
-    city: "San Francisco",
-    address: "100 California Street, Suite 500",
-    type: "Headquarters",
-  },
-  {
-    city: "New York",
-    address: "One World Trade Center, Floor 85",
-    type: "East Coast Office",
-  },
-  {
-    city: "London",
-    address: "30 St Mary Axe, Level 28",
-    type: "European Office",
-  },
-]
-
-const openPositions = [
-  { title: "Senior Full Stack Engineer", location: "San Francisco", type: "Engineering" },
-  { title: "Product Designer", location: "Remote", type: "Design" },
-  { title: "Enterprise Account Executive", location: "New York", type: "Sales" },
-  { title: "Customer Success Manager", location: "Remote", type: "Customer Success" },
-  { title: "ML Engineer", location: "San Francisco", type: "Engineering" },
+const partnerLogos = [
+  "Wells Fargo",
+  "University of Tampa",
+  "Boost",
+  "Triad",
+  "Raymond James",
+  "Kaizen Platform",
 ]
 
 export default function CompanyPage() {
@@ -171,43 +126,136 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      {/* Mission */}
-      <section className="py-24">
+      {/* Our People Section */}
+      <section className="py-24 bg-[var(--cq-background-brand)] text-white">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <Badge variant="secondary" className="mb-4">
-                <Target className="w-3 h-3 mr-1.5" />
-                Our Mission
-              </Badge>
-              <h2 className="font-serif text-4xl tracking-tight mb-6">
-                Leveling the playing field
-              </h2>
-              <div className="space-y-4 text-[var(--cq-text-secondary)] leading-relaxed">
+              <div className="w-1 h-12 bg-[var(--cq-button-primary)] mb-6" />
+              <h2 className="font-serif text-4xl sm:text-5xl mb-6">Our People</h2>
+              <div className="space-y-4 text-white/80 leading-relaxed">
                 <p>
-                  Fundraising has traditionally been a relationship-driven business. Large, established
-                  funds with deep networks had a significant advantage over emerging managers.
+                  CQ is built by a team of financial experts, data scientists, and technologists
+                  dedicated to transforming the way investment professionals work.
                 </p>
                 <p>
-                  We built CQ to change that. By leveraging AI and the most comprehensive investor
-                  database in the industry, we give every fund manager the tools they need to find
-                  and connect with the right investors.
+                  We bring together decades of experience in asset management, investment
+                  banking, and AI-driven analytics to develop a platform that truly meets the
+                  needs of modern capital markets.
                 </p>
                 <p>
-                  Our platform has helped hundreds of funds—from first-time managers to established
-                  firms—raise over $25 billion in capital. And we&apos;re just getting started.
+                  Our people are united by a shared passion for innovation, integrity, and impact,
+                  ensuring that every solution we create drives measurable value for our users.
                 </p>
               </div>
             </div>
             <div className="relative">
-              <div className="aspect-square rounded-2xl bg-gradient-to-br from-[var(--cq-button-primary)]/10 to-[var(--cq-background-brand)]/10 flex items-center justify-center">
-                <div className="text-center p-8">
-                  <Globe className="w-24 h-24 mx-auto mb-6 text-[var(--cq-button-primary)]" />
-                  <p className="font-serif text-2xl text-[var(--cq-text-primary)]">
-                    &quot;Every fund deserves a fair shot at raising capital.&quot;
-                  </p>
-                  <p className="text-sm text-[var(--cq-text-territory)] mt-4">— CQ Founding Principle</p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="aspect-[4/3] rounded-xl bg-white/10 overflow-hidden">
+                  <div className="w-full h-full bg-gradient-to-br from-white/20 to-white/5 flex items-center justify-center">
+                    <Users className="w-12 h-12 text-white/40" />
+                  </div>
                 </div>
+                <div className="aspect-[4/3] rounded-xl bg-white/10 overflow-hidden">
+                  <div className="w-full h-full bg-gradient-to-br from-white/20 to-white/5 flex items-center justify-center">
+                    <Globe className="w-12 h-12 text-white/40" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Erik Ford - Founder Section */}
+      <section className="py-24 bg-[var(--cq-background-brand)] text-white border-t border-white/10">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid lg:grid-cols-[400px_1fr] gap-12 items-start">
+            {/* Photo */}
+            <div className="relative">
+              <div className="aspect-[3/4] rounded-2xl overflow-hidden bg-gradient-to-b from-[#1a3a5c] to-[#0d1f33]">
+                <Image
+                  src="/Erik-Ford.png"
+                  alt="Erik Ford - Founder & CEO"
+                  fill
+                  className="object-cover object-top"
+                  priority
+                />
+              </div>
+            </div>
+
+            {/* Bio Content */}
+            <div>
+              <h2 className="font-serif text-4xl sm:text-5xl mb-2">Erik Ford</h2>
+              <p className="text-lg text-white/60 mb-8">Founder & CEO</p>
+
+              {/* Company Builder */}
+              <div className="mb-8">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-1 h-6 bg-[var(--cq-button-primary)]" />
+                  <h3 className="font-semibold text-lg flex items-center gap-2">
+                    <Briefcase className="w-5 h-5 text-[var(--cq-button-primary)]" />
+                    {erikExperience.companyBuilder.title}
+                  </h3>
+                </div>
+                <ul className="space-y-2 pl-4">
+                  {erikExperience.companyBuilder.items.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 text-white/70">
+                      <span className="w-1.5 h-1.5 rounded-full bg-white/40 mt-2 flex-shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Investor */}
+              <div className="mb-8">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-1 h-6 bg-[var(--cq-button-primary)]" />
+                  <h3 className="font-semibold text-lg flex items-center gap-2">
+                    <TrendingUp className="w-5 h-5 text-[var(--cq-button-primary)]" />
+                    {erikExperience.investor.title}
+                  </h3>
+                </div>
+                <ul className="space-y-2 pl-4">
+                  {erikExperience.investor.items.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 text-white/70">
+                      <span className="w-1.5 h-1.5 rounded-full bg-white/40 mt-2 flex-shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Community Builder */}
+              <div className="mb-10">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-1 h-6 bg-[var(--cq-button-primary)]" />
+                  <h3 className="font-semibold text-lg flex items-center gap-2">
+                    <Award className="w-5 h-5 text-[var(--cq-button-primary)]" />
+                    {erikExperience.communityBuilder.title}
+                  </h3>
+                </div>
+                <ul className="space-y-2 pl-4">
+                  {erikExperience.communityBuilder.items.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 text-white/70">
+                      <span className="w-1.5 h-1.5 rounded-full bg-white/40 mt-2 flex-shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Partner Logos */}
+              <div className="flex flex-wrap gap-6 items-center pt-6 border-t border-white/10">
+                {partnerLogos.map((logo, i) => (
+                  <div
+                    key={i}
+                    className="text-sm text-white/40 font-medium tracking-wide uppercase"
+                  >
+                    {logo}
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -247,123 +295,84 @@ export default function CompanyPage() {
         </div>
       </section>
 
-      {/* Team */}
+      {/* Mission */}
       <section className="py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="text-center mb-16">
-            <Badge variant="secondary" className="mb-4">
-              <Users className="w-3 h-3 mr-1.5" />
-              Leadership
-            </Badge>
-            <h2 className="font-serif text-4xl tracking-tight mb-4">Meet the team</h2>
-            <p className="text-[var(--cq-text-secondary)] max-w-2xl mx-auto">
-              Industry veterans from finance and technology working together to transform fundraising.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {team.map((member, i) => (
-              <div
-                key={i}
-                className="group p-6 rounded-2xl border border-[var(--cq-stroke-primary)] bg-background hover:border-[var(--cq-button-primary)]/30 hover:shadow-lg transition-all"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="w-16 h-16 rounded-full bg-[var(--cq-surface-secondary)] flex items-center justify-center flex-shrink-0">
-                    <span className="font-serif text-xl text-[var(--cq-text-territory)]">
-                      {member.name.split(' ').map(n => n[0]).join('')}
-                    </span>
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold mb-1">{member.name}</h3>
-                    <p className="text-sm text-[var(--cq-button-primary)] mb-2">{member.role}</p>
-                    <p className="text-sm text-[var(--cq-text-secondary)] leading-relaxed mb-4">
-                      {member.bio}
-                    </p>
-                    <div className="flex items-center gap-3">
-                      <Link
-                        href={member.linkedin}
-                        className="text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors"
-                      >
-                        <Linkedin className="w-4 h-4" />
-                      </Link>
-                      <Link
-                        href={member.twitter}
-                        className="text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors"
-                      >
-                        <Twitter className="w-4 h-4" />
-                      </Link>
-                    </div>
-                  </div>
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <Badge variant="secondary" className="mb-4">
+                <Target className="w-3 h-3 mr-1.5" />
+                Our Mission
+              </Badge>
+              <h2 className="font-serif text-4xl tracking-tight mb-6">
+                Leveling the playing field
+              </h2>
+              <div className="space-y-4 text-[var(--cq-text-secondary)] leading-relaxed">
+                <p>
+                  Fundraising has traditionally been a relationship-driven business. Large, established
+                  funds with deep networks had a significant advantage over emerging managers.
+                </p>
+                <p>
+                  We built CQ to change that. By leveraging AI and the most comprehensive investor
+                  database in the industry, we give every fund manager the tools they need to find
+                  and connect with the right investors.
+                </p>
+                <p>
+                  Our platform has helped hundreds of funds—from first-time managers to established
+                  firms—raise capital more efficiently. And we&apos;re just getting started.
+                </p>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="aspect-square rounded-2xl bg-gradient-to-br from-[var(--cq-button-primary)]/10 to-[var(--cq-background-brand)]/10 flex items-center justify-center">
+                <div className="text-center p-8">
+                  <Globe className="w-24 h-24 mx-auto mb-6 text-[var(--cq-button-primary)]" />
+                  <p className="font-serif text-2xl text-[var(--cq-text-primary)]">
+                    &quot;Every fund deserves a fair shot at raising capital.&quot;
+                  </p>
+                  <p className="text-sm text-[var(--cq-text-territory)] mt-4">— CQ Founding Principle</p>
                 </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Investors */}
+      {/* Office */}
       <section className="py-24 bg-[var(--cq-surface-secondary)]/30">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="text-center mb-12">
-            <Badge variant="secondary" className="mb-4">
-              <Zap className="w-3 h-3 mr-1.5" />
-              Backed by the best
-            </Badge>
-            <h2 className="font-serif text-4xl tracking-tight mb-4">Our investors</h2>
-            <p className="text-[var(--cq-text-secondary)]">
-              We&apos;re proud to be backed by world-class investors who believe in our mission.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {investors.map((investor, i) => (
-              <div
-                key={i}
-                className="h-24 rounded-xl border border-[var(--cq-stroke-primary)] bg-background flex items-center justify-center"
-              >
-                <span className="font-semibold text-[var(--cq-text-territory)]">{investor.name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Offices */}
-      <section className="py-24">
         <div className="mx-auto max-w-6xl px-6">
           <div className="text-center mb-16">
             <Badge variant="secondary" className="mb-4">
               <MapPin className="w-3 h-3 mr-1.5" />
-              Global Presence
+              Our Location
             </Badge>
-            <h2 className="font-serif text-4xl tracking-tight mb-4">Our offices</h2>
+            <h2 className="font-serif text-4xl tracking-tight mb-4">Our Office</h2>
             <p className="text-[var(--cq-text-secondary)]">
-              With teams across three continents, we&apos;re here to support you wherever you are.
+              Visit us at our headquarters in Boca Raton, Florida.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {offices.map((office, i) => (
-              <div
-                key={i}
-                className="p-8 rounded-2xl border border-[var(--cq-stroke-primary)] bg-background"
-              >
-                <div className="inline-flex p-3 rounded-xl bg-[var(--cq-surface-secondary)] mb-6">
-                  <MapPin className="w-6 h-6 text-[var(--cq-button-primary)]" />
-                </div>
-                <h3 className="text-xl font-semibold mb-1">{office.city}</h3>
-                <p className="text-sm text-[var(--cq-button-primary)] mb-4">{office.type}</p>
-                <p className="text-[var(--cq-text-secondary)]">{office.address}</p>
+          <div className="max-w-lg mx-auto">
+            <div className="p-8 rounded-2xl border border-[var(--cq-stroke-primary)] bg-background text-center">
+              <div className="inline-flex p-4 rounded-xl bg-[var(--cq-surface-secondary)] mb-6">
+                <Building2 className="w-8 h-8 text-[var(--cq-button-primary)]" />
               </div>
-            ))}
+              <h3 className="text-2xl font-semibold mb-2">Renn Labs</h3>
+              <p className="text-[var(--cq-button-primary)] mb-4">Headquarters</p>
+              <p className="text-[var(--cq-text-secondary)] leading-relaxed">
+                Florida Atlantic Blvd<br />
+                Boca Raton, FL 33431<br />
+                United States
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Careers */}
-      <section className="py-24 bg-[var(--cq-surface-secondary)]/30">
+      {/* Careers CTA */}
+      <section className="py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="grid lg:grid-cols-2 gap-16">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <Badge variant="secondary" className="mb-4">
                 <Users className="w-3 h-3 mr-1.5" />
@@ -392,36 +401,25 @@ export default function CompanyPage() {
                   Unlimited PTO
                 </div>
               </div>
+              <div className="mt-8">
+                <Button asChild size="lg">
+                  <Link href="/contact">
+                    Get in touch
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
-
-            <div className="space-y-4">
-              <h3 className="font-semibold mb-4">Open positions</h3>
-              {openPositions.map((position, i) => (
-                <Link
-                  key={i}
-                  href="#"
-                  className="group flex items-center justify-between p-4 rounded-xl border border-[var(--cq-stroke-primary)] bg-background hover:border-[var(--cq-button-primary)]/30 hover:shadow-lg transition-all"
-                >
-                  <div>
-                    <h4 className="font-medium group-hover:text-[var(--cq-button-primary)] transition-colors">
-                      {position.title}
-                    </h4>
-                    <div className="flex items-center gap-2 text-sm text-[var(--cq-text-territory)] mt-1">
-                      <span>{position.location}</span>
-                      <span>•</span>
-                      <span>{position.type}</span>
-                    </div>
-                  </div>
-                  <ArrowRight className="w-5 h-5 text-[var(--cq-text-territory)] group-hover:text-[var(--cq-button-primary)] group-hover:translate-x-1 transition-all" />
-                </Link>
-              ))}
-              <Link
-                href="#"
-                className="inline-flex items-center gap-2 text-[var(--cq-button-primary)] hover:underline mt-4"
-              >
-                View all open positions
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <div className="relative">
+              <div className="aspect-square rounded-2xl bg-gradient-to-br from-[var(--cq-button-primary)]/10 to-[var(--cq-background-brand)]/10 flex items-center justify-center">
+                <div className="text-center p-8">
+                  <Users className="w-24 h-24 mx-auto mb-6 text-[var(--cq-button-primary)]" />
+                  <p className="font-serif text-2xl text-[var(--cq-text-primary)]">
+                    Build something meaningful
+                  </p>
+                  <p className="text-sm text-[var(--cq-text-territory)] mt-4">Join our growing team</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -441,12 +439,23 @@ export default function CompanyPage() {
             Have questions about CQ? Want to learn more about how we can help your fund? We&apos;d love to hear from you.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="h-14 px-10 text-lg bg-white text-[var(--cq-background-brand)] hover:bg-white/90">
-              Contact sales
-              <ArrowRight className="ml-2 h-5 w-5" />
+            <Button
+              size="lg"
+              className="h-14 px-10 text-lg bg-white text-[var(--cq-background-brand)] hover:bg-white/90"
+              asChild
+            >
+              <Link href="/contact">
+                Contact sales
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
             </Button>
-            <Button variant="outline" size="lg" className="h-14 px-10 text-lg border-white/20 text-white hover:bg-white/10">
-              Schedule a demo
+            <Button
+              variant="outline"
+              size="lg"
+              className="h-14 px-10 text-lg border-white/20 text-white bg-transparent hover:bg-white/10 hover:text-white"
+              asChild
+            >
+              <Link href="/contact">Schedule a demo</Link>
             </Button>
           </div>
         </div>
@@ -463,9 +472,30 @@ export default function CompanyPage() {
               </p>
             </div>
             {[
-              { title: "Product", links: ["Investor Database", "Memo Generator", "Data Rooms", "Pricing"] },
-              { title: "Company", links: ["About", "Blog", "Careers", "Contact"] },
-              { title: "Resources", links: ["Documentation", "Security", "Privacy", "Terms"] },
+              {
+                title: "Product",
+                links: [
+                  { label: "Memo Generation", href: "/product/memo-generation" },
+                  { label: "Due Diligence", href: "/product/due-diligence" },
+                  { label: "Pricing", href: "/pricing" },
+                ]
+              },
+              {
+                title: "Company",
+                links: [
+                  { label: "About", href: "/company" },
+                  { label: "Contact", href: "/contact" },
+                ]
+              },
+              {
+                title: "Resources",
+                links: [
+                  { label: "Insights", href: "/resources/insights" },
+                  { label: "Glossary", href: "/resources/glossary" },
+                  { label: "Database", href: "/resources/database" },
+                  { label: "Handbook", href: "/resources/handbook" },
+                ]
+              },
             ].map((col, i) => (
               <div key={i}>
                 <div className="font-semibold mb-4 text-sm uppercase tracking-wider text-[var(--cq-text-territory)]">
@@ -474,8 +504,11 @@ export default function CompanyPage() {
                 <ul className="space-y-3">
                   {col.links.map((link, j) => (
                     <li key={j}>
-                      <Link href="#" className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors">
-                        {link}
+                      <Link
+                        href={link.href}
+                        className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors"
+                      >
+                        {link.label}
                       </Link>
                     </li>
                   ))}
@@ -488,7 +521,7 @@ export default function CompanyPage() {
               © {new Date().getFullYear()} CQ. All rights reserved.
             </p>
             <div className="flex items-center gap-6 mt-4 md:mt-0">
-              <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
+              <Link href="/privacy-policy" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
                 Privacy Policy
               </Link>
               <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">

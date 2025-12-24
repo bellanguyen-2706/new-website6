@@ -1,5 +1,7 @@
 "use client"
 
+import { useState } from "react"
+
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
@@ -36,6 +38,52 @@ const firmTypes = [
 ]
 
 export default function ContactPage() {
+  const [firmType, setFirmType] = useState("")
+  const [purpose, setPurpose] = useState("")
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
+  const [error, setError] = useState<string | null>(null)
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setStatus("submitting")
+    setError(null)
+
+    const form = event.currentTarget
+    const formData = new FormData(form)
+
+    if (!firmType || !purpose) {
+      setStatus("error")
+      setError("Please select firm type and purpose.")
+      return
+    }
+
+    formData.set("firmType", firmType)
+    formData.set("purpose", purpose)
+
+    const payload = Object.fromEntries(formData.entries())
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      })
+
+      if (!res.ok) {
+        throw new Error("Request failed")
+      }
+
+      setStatus("success")
+      form.reset()
+      setFirmType("")
+      setPurpose("")
+    } catch (err) {
+      console.error(err)
+      setStatus("error")
+      setError("Sorry, something went wrong. Please try again.")
+    }
+  }
+
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Navigation currentPage="contact" />
@@ -71,12 +119,13 @@ export default function ContactPage() {
                 Fill out the form below and our team will get back to you within 24 hours.
               </p>
 
-              <form className="space-y-6">
+              <form className="space-y-6" onSubmit={handleSubmit}>
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="firstName">First Name *</Label>
                     <Input
                       id="firstName"
+                      name="firstName"
                       placeholder="John"
                       required
                       className="h-12"
@@ -86,6 +135,7 @@ export default function ContactPage() {
                     <Label htmlFor="lastName">Last Name *</Label>
                     <Input
                       id="lastName"
+                      name="lastName"
                       placeholder="Doe"
                       required
                       className="h-12"
@@ -99,6 +149,7 @@ export default function ContactPage() {
                     <Input
                       id="email"
                       type="email"
+                      name="email"
                       placeholder="john@company.com"
                       required
                       className="h-12"
@@ -108,6 +159,7 @@ export default function ContactPage() {
                     <Label htmlFor="jobTitle">Job Title</Label>
                     <Input
                       id="jobTitle"
+                      name="jobTitle"
                       placeholder="Managing Partner"
                       className="h-12"
                     />
@@ -119,6 +171,7 @@ export default function ContactPage() {
                     <Label htmlFor="company">Company Name *</Label>
                     <Input
                       id="company"
+                      name="company"
                       placeholder="Acme Capital"
                       required
                       className="h-12"
@@ -128,6 +181,7 @@ export default function ContactPage() {
                     <Label htmlFor="website">Company Website</Label>
                     <Input
                       id="website"
+                      name="website"
                       placeholder="https://acmecapital.com"
                       className="h-12"
                     />
@@ -137,7 +191,7 @@ export default function ContactPage() {
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="firmType">Firm Type *</Label>
-                    <Select>
+                    <Select value={firmType} onValueChange={setFirmType}>
                       <SelectTrigger className="h-12">
                         <SelectValue placeholder="Select firm type" />
                       </SelectTrigger>
@@ -154,6 +208,7 @@ export default function ContactPage() {
                     <Label htmlFor="linkedin">LinkedIn Profile URL</Label>
                     <Input
                       id="linkedin"
+                      name="linkedin"
                       placeholder="https://linkedin.com/in/johndoe"
                       className="h-12"
                     />
@@ -162,7 +217,7 @@ export default function ContactPage() {
 
                 <div className="space-y-2">
                   <Label htmlFor="purpose">What can we help you with? *</Label>
-                  <Select>
+                  <Select value={purpose} onValueChange={setPurpose}>
                     <SelectTrigger className="h-12">
                       <SelectValue placeholder="Select purpose" />
                     </SelectTrigger>
@@ -180,20 +235,32 @@ export default function ContactPage() {
                   <Label htmlFor="message">Message</Label>
                   <Textarea
                     id="message"
+                    name="message"
                     placeholder="Tell us more about your needs..."
                     rows={5}
                     className="resize-none"
                   />
                 </div>
 
+                <input type="hidden" name="firmType" value={firmType} />
+                <input type="hidden" name="purpose" value={purpose} />
+
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full sm:w-auto h-14 px-10 text-base bg-[var(--cq-button-black)] hover:bg-[var(--cq-button-black)]/90"
+                  className="w-full sm:w-auto h-14 px-10 text-base bg-[var(--cq-button-black)] hover:bg-[var(--cq-button-black)]/90 disabled:opacity-60"
+                  disabled={status === "submitting"}
                 >
-                  Send message
+                  {status === "submitting" ? "Sending..." : "Send message"}
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
+
+                {status === "success" && (
+                  <p className="text-sm text-[var(--cq-text-secondary)]">Thanks! We&apos;ll be in touch shortly.</p>
+                )}
+                {status === "error" && error && (
+                  <p className="text-sm text-red-600">{error}</p>
+                )}
               </form>
             </div>
 
@@ -296,9 +363,30 @@ export default function ContactPage() {
               </p>
             </div>
             {[
-              { title: "Product", links: ["Investor Database", "Memo Generator", "Data Rooms", "Pricing"] },
-              { title: "Company", links: ["About", "Blog", "Careers", "Contact"] },
-              { title: "Resources", links: ["Documentation", "Security", "Privacy", "Terms"] },
+              {
+                title: "Product",
+                links: [
+                  { label: "Memo Generation", href: "/product/memo-generation" },
+                  { label: "Due Diligence", href: "/product/due-diligence" },
+                  { label: "Pricing", href: "/pricing" },
+                ]
+              },
+              {
+                title: "Company",
+                links: [
+                  { label: "About", href: "/company" },
+                  { label: "Contact", href: "/contact" },
+                ]
+              },
+              {
+                title: "Resources",
+                links: [
+                  { label: "Insights", href: "/resources/insights" },
+                  { label: "Glossary", href: "/resources/glossary" },
+                  { label: "Database", href: "/resources/database" },
+                  { label: "Handbook", href: "/resources/handbook" },
+                ]
+              },
             ].map((col, i) => (
               <div key={i}>
                 <div className="font-semibold mb-4 text-sm uppercase tracking-wider text-[var(--cq-text-territory)]">
@@ -307,8 +395,11 @@ export default function ContactPage() {
                 <ul className="space-y-3">
                   {col.links.map((link, j) => (
                     <li key={j}>
-                      <Link href="#" className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors">
-                        {link}
+                      <Link
+                        href={link.href}
+                        className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors"
+                      >
+                        {link.label}
                       </Link>
                     </li>
                   ))}
@@ -321,7 +412,7 @@ export default function ContactPage() {
               © {new Date().getFullYear()} CQ. All rights reserved.
             </p>
             <div className="flex items-center gap-6 mt-4 md:mt-0">
-              <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
+              <Link href="/privacy-policy" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
                 Privacy Policy
               </Link>
               <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">

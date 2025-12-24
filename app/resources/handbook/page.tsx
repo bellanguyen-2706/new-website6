@@ -21,72 +21,84 @@ const chapters = [
     title: "Defining Your Investment Thesis",
     description: "Creating a clear, defensible investment narrative with specific positioning and competitive advantages to drive LP conviction and disciplined deal selection.",
     topics: ["Investment philosophy", "Market positioning", "Competitive edge", "Track record narrative"],
+    href: "/resources/handbook/investment-thesis",
   },
   {
     number: "02",
     title: "Building Your Sourcing Edge",
     description: "Developing repeatable deal flow mechanisms, leveraging relationships and data analytics to create proprietary investment opportunities.",
     topics: ["Deal sourcing strategies", "Network development", "Data-driven prospecting", "Relationship building"],
+    href: "/resources/handbook/sourcing-edge",
   },
   {
     number: "03",
     title: "Fund Structure: 506(b), AIFMD & ELTIF",
     description: "Comparing U.S. and European regulatory pathways, aligning GP/LP economics, and establishing scalable fund architecture.",
     topics: ["US fund structures", "European regulations", "GP/LP alignment", "Fee structures"],
+    href: "/resources/handbook/fund-structure",
   },
   {
     number: "04",
     title: "US Marketing Rules & SEC Compliance",
     description: "Navigating SEC Marketing Rule requirements and performance advertising standards for compliant LP-facing materials.",
     topics: ["SEC Marketing Rule", "Performance advertising", "Compliance requirements", "Marketing materials"],
+    href: "/resources/handbook/us-marketing-compliance",
   },
   {
     number: "05",
     title: "EU Fundraising Routes",
     description: "Evaluating AIFMD, NPPR, and country-specific pathways for capital-efficient European fundraising.",
     topics: ["AIFMD compliance", "National private placement", "Cross-border marketing", "Regulatory pathways"],
+    href: "/resources/handbook/eu-fundraising-routes",
   },
   {
     number: "06",
     title: "Building Your LP Data Room & DDQ",
     description: "Structuring professional due diligence documentation to reduce friction and demonstrate operational maturity.",
     topics: ["Data room organization", "DDQ preparation", "Document templates", "Investor expectations"],
+    href: "/resources/handbook/data-room-preparation",
   },
   {
     number: "07",
     title: "LP Targeting: Family Offices to Fund-of-Funds",
     description: "Segmenting the LP universe and matching LP types to fund strategy and check sizes.",
     topics: ["LP segmentation", "Check size matching", "Investor preferences", "Outreach prioritization"],
+    href: "/resources/handbook/lp-targeting",
   },
   {
     number: "08",
     title: "Running Your Fundraising Process",
     description: "Establishing structured, repeatable fundraising workflows and LP pipeline management.",
     topics: ["Pipeline management", "Meeting cadence", "Follow-up systems", "CRM best practices"],
+    href: "/resources/handbook/fundraising-process",
   },
   {
     number: "09",
     title: "First Close: Funnel & Metrics",
     description: "Defining momentum indicators—capital raised, pipeline quality, LP composition—to de-risk remaining fundraising.",
     topics: ["First close strategy", "Momentum building", "Anchor investors", "Funnel metrics"],
+    href: "/resources/handbook/first-close-metrics",
   },
   {
     number: "10",
     title: "The Final Close Checklist",
     description: "Managing allocations, anchoring remaining commitments, and leveraging the announcement for Fund II positioning.",
     topics: ["Final close execution", "Allocation management", "Announcement strategy", "Fund II preparation"],
+    href: "/resources/handbook/final-close",
   },
   {
     number: "11",
     title: "LP Reporting & Communication",
     description: "Building disciplined reporting cadence and narrative to maintain LP alignment and re-up readiness.",
     topics: ["Quarterly reporting", "LP communications", "Performance updates", "Re-up preparation"],
+    href: "/resources/handbook/lp-reporting",
   },
   {
     number: "12",
     title: "Secondaries & Continuation Funds",
     description: "Understanding GP- and LP-led secondaries and strip sales for managing duration and stakeholder alignment.",
     topics: ["Secondary transactions", "Continuation funds", "Liquidity options", "Stakeholder management"],
+    href: "/resources/handbook/secondaries-liquidity",
   },
 ]
 
@@ -204,9 +216,10 @@ export default function HandbookPage() {
 
           <div className="space-y-6">
             {chapters.map((chapter, i) => (
-              <div
+              <Link
                 key={i}
-                className="group p-6 md:p-8 rounded-2xl border border-[var(--cq-stroke-primary)] bg-background hover:border-[var(--cq-button-primary)]/30 hover:shadow-lg transition-all"
+                href={chapter.href}
+                className="group block p-6 md:p-8 rounded-2xl border border-[var(--cq-stroke-primary)] bg-background hover:border-[var(--cq-button-primary)]/30 hover:shadow-lg transition-all"
               >
                 <div className="flex flex-col md:flex-row md:items-start gap-6">
                   <div className="font-serif text-5xl text-[var(--cq-button-primary)]/30 group-hover:text-[var(--cq-button-primary)]/50 transition-colors">
@@ -232,7 +245,7 @@ export default function HandbookPage() {
                   </div>
                   <ChevronRight className="hidden md:block w-6 h-6 text-[var(--cq-text-territory)] group-hover:text-[var(--cq-button-primary)] group-hover:translate-x-1 transition-all" />
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -293,7 +306,12 @@ export default function HandbookPage() {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            <Button variant="outline" size="lg" className="h-14 px-10 text-lg border-white/20 text-white hover:bg-white/10" asChild>
+            <Button
+              variant="outline"
+              size="lg"
+              className="h-14 px-10 text-lg border-white/20 text-white bg-transparent hover:bg-white/10 hover:text-white"
+              asChild
+            >
               <Link href="/contact">
                 Book a demo
               </Link>
@@ -313,9 +331,30 @@ export default function HandbookPage() {
               </p>
             </div>
             {[
-              { title: "Product", links: ["Investor Database", "Memo Generator", "Data Rooms", "Pricing"] },
-              { title: "Company", links: ["About", "Blog", "Careers", "Contact"] },
-              { title: "Resources", links: ["Insights", "Glossary", "Database", "Handbook"] },
+              {
+                title: "Product",
+                links: [
+                  { label: "Memo Generation", href: "/product/memo-generation" },
+                  { label: "Due Diligence", href: "/product/due-diligence" },
+                  { label: "Pricing", href: "/pricing" },
+                ]
+              },
+              {
+                title: "Company",
+                links: [
+                  { label: "About", href: "/company" },
+                  { label: "Contact", href: "/contact" },
+                ]
+              },
+              {
+                title: "Resources",
+                links: [
+                  { label: "Insights", href: "/resources/insights" },
+                  { label: "Glossary", href: "/resources/glossary" },
+                  { label: "Database", href: "/resources/database" },
+                  { label: "Handbook", href: "/resources/handbook" },
+                ]
+              },
             ].map((col, i) => (
               <div key={i}>
                 <div className="font-semibold mb-4 text-sm uppercase tracking-wider text-[var(--cq-text-territory)]">
@@ -324,8 +363,11 @@ export default function HandbookPage() {
                 <ul className="space-y-3">
                   {col.links.map((link, j) => (
                     <li key={j}>
-                      <Link href="#" className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors">
-                        {link}
+                      <Link
+                        href={link.href}
+                        className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors"
+                      >
+                        {link.label}
                       </Link>
                     </li>
                   ))}
@@ -338,7 +380,7 @@ export default function HandbookPage() {
               © {new Date().getFullYear()} CQ. All rights reserved.
             </p>
             <div className="flex items-center gap-6 mt-4 md:mt-0">
-              <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
+              <Link href="/privacy-policy" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
                 Privacy Policy
               </Link>
               <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
