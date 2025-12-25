@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
-  ArrowRight,
   BookOpen,
   Calendar,
   ChevronRight,
@@ -11,6 +10,10 @@ import {
 import Link from "next/link"
 import Image from "next/image"
 import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
+import { PageHero } from "@/components/page-hero"
+import { Section } from "@/components/section"
+import { CTASection } from "@/components/cta-section"
 
 const featuredArticles = [
   {
@@ -21,6 +24,7 @@ const featuredArticles = [
     date: "Dec 2024",
     featured: true,
     href: "/resources/insights/fund-management-software-guide",
+    image: "/blog1.jpg",
   },
   {
     category: "Industry Trends",
@@ -30,6 +34,7 @@ const featuredArticles = [
     date: "Dec 2024",
     featured: true,
     href: "#",
+    image: "/blog2.png",
   },
   {
     category: "Private Equity",
@@ -39,6 +44,7 @@ const featuredArticles = [
     date: "Nov 2024",
     featured: true,
     href: "#",
+    image: "/blog3.png",
   },
 ]
 
@@ -100,97 +106,42 @@ export default function InsightsPage() {
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Navigation currentPage="resources" />
 
-      {/* Hero */}
-      <section className="relative py-24 bg-[var(--cq-surface-secondary)]/30">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="max-w-3xl">
-            <Badge variant="secondary" className="mb-4">
-              <TrendingUp className="w-3 h-3 mr-1.5" />
-              Insights
-            </Badge>
-            <h1 className="font-serif text-5xl sm:text-6xl tracking-tight mb-6">
-              Expertise & Trends in Alternative Investing
-            </h1>
-            <p className="text-xl text-[var(--cq-text-secondary)] leading-relaxed">
-              Stay informed with the latest insights, analysis, and best practices for fund managers, allocators, and investment professionals.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        badge="Insights"
+        badgeIcon={TrendingUp}
+        title="Expertise & Trends in Alternative Investing"
+        description="Stay informed with the latest insights, analysis, and best practices for fund managers, allocators, and investment professionals."
+      />
 
       {/* Featured Articles */}
-      <section className="py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <h2 className="font-serif text-3xl tracking-tight mb-8">Featured</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {featuredArticles.map((article, i) => (
-              <Link
-                key={i}
-                href={article.href}
-                className="group rounded-2xl border border-[var(--cq-stroke-primary)] bg-background overflow-hidden hover:border-[var(--cq-button-primary)]/30 hover:shadow-lg transition-all"
-              >
-                <div className="aspect-[16/9] bg-gradient-to-br from-[var(--cq-button-primary)]/10 to-[var(--cq-background-brand)]/10 flex items-center justify-center">
-                  <BookOpen className="w-12 h-12 text-[var(--cq-button-primary)]/50" />
-                </div>
-                <div className="p-6">
-                  <Badge variant="secondary" className="mb-3 text-xs">
+      <Section>
+        <h2 className="font-serif text-3xl tracking-tight mb-8">Featured</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {featuredArticles.map((article, i) => (
+            <Link
+              key={i}
+              href={article.href}
+              className="group rounded-2xl border border-[var(--cq-stroke-primary)] bg-background overflow-hidden hover:border-[var(--cq-button-primary)]/30 hover:shadow-lg transition-all"
+            >
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <Image
+                  src={article.image}
+                  alt={article.title}
+                  fill
+                  sizes="(min-width: 1024px) 360px, 100vw"
+                  className="object-cover"
+                  priority={i === 0}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent pointer-events-none" />
+                <div className="absolute top-4 left-4">
+                  <Badge variant="secondary" className="text-xs bg-black/60 text-white border-0">
                     {article.category}
                   </Badge>
-                  <h3 className="text-lg font-semibold mb-2 group-hover:text-[var(--cq-button-primary)] transition-colors line-clamp-2">
-                    {article.title}
-                  </h3>
-                  <p className="text-sm text-[var(--cq-text-secondary)] mb-4 leading-relaxed line-clamp-2">
-                    {article.description}
-                  </p>
-                  <div className="flex items-center gap-4 text-xs text-[var(--cq-text-territory)]">
-                    <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
-                      {article.readTime}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3 h-3" />
-                      {article.date}
-                    </span>
-                  </div>
                 </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* All Articles */}
-      <section className="py-24 bg-[var(--cq-surface-secondary)]/30">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-            <h2 className="font-serif text-3xl tracking-tight">All Articles</h2>
-            <div className="flex flex-wrap gap-2">
-              {categories.map((cat, i) => (
-                <button
-                  key={i}
-                  className={`px-4 py-2 rounded-full text-sm transition-colors ${
-                    i === 0
-                      ? "bg-[var(--cq-button-black)] text-white"
-                      : "bg-background border border-[var(--cq-stroke-primary)] hover:border-[var(--cq-button-primary)]/30"
-                  }`}
-                >
-                  {cat.name} ({cat.count})
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {articles.map((article, i) => (
-              <Link
-                key={i}
-                href="#"
-                className="group p-6 rounded-2xl border border-[var(--cq-stroke-primary)] bg-background hover:border-[var(--cq-button-primary)]/30 hover:shadow-lg transition-all"
-              >
-                <Badge variant="secondary" className="mb-3 text-xs">
-                  {article.category}
-                </Badge>
-                <h3 className="font-semibold mb-2 group-hover:text-[var(--cq-button-primary)] transition-colors line-clamp-2">
+              </div>
+              <div className="p-6">
+                <div className="h-3" />
+                <h3 className="text-lg font-semibold mb-2 group-hover:text-[var(--cq-button-primary)] transition-colors line-clamp-2">
                   {article.title}
                 </h3>
                 <p className="text-sm text-[var(--cq-text-secondary)] mb-4 leading-relaxed line-clamp-2">
@@ -206,119 +157,81 @@ export default function InsightsPage() {
                     {article.date}
                   </span>
                 </div>
-              </Link>
-            ))}
-          </div>
-
-          <div className="text-center mt-12">
-            <Button variant="outline" size="lg">
-              Load more articles
-              <ChevronRight className="ml-2 h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-24 bg-[var(--cq-background-brand)] text-white">
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <h2 className="font-serif text-4xl sm:text-5xl tracking-tight mb-6">
-            Ready to transform your fundraising?
-          </h2>
-          <p className="text-xl text-white/70 mb-10">
-            Join hundreds of fund managers using CQ to connect with investors and close deals faster.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button size="lg" className="h-14 px-10 text-lg bg-white text-[var(--cq-background-brand)] hover:bg-white/90" asChild>
-              <Link href="https://app.capq.ai/home/">
-                Get started free
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="h-14 px-10 text-lg border-white/20 text-white bg-transparent hover:bg-white/10 hover:text-white"
-              asChild
-            >
-              <Link href="/contact">
-                Book a demo
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-[var(--cq-stroke-primary)] py-16">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-            <div className="col-span-2 md:col-span-1">
-              <Image src="/cq-logo.svg" alt="CQ" width={56} height={56} className="mb-4" />
-              <p className="text-sm text-[var(--cq-text-territory)] max-w-xs">
-                AI-powered fundraising platform for alternative investments.
-              </p>
-            </div>
-            {[
-              {
-                title: "Product",
-                links: [
-                  { label: "Memo Generation", href: "/product/memo-generation" },
-                  { label: "Due Diligence", href: "/product/due-diligence" },
-                  { label: "Pricing", href: "/pricing" },
-                ]
-              },
-              {
-                title: "Company",
-                links: [
-                  { label: "About", href: "/company" },
-                  { label: "Contact", href: "/contact" },
-                ]
-              },
-              {
-                title: "Resources",
-                links: [
-                  { label: "Insights", href: "/resources/insights" },
-                  { label: "Glossary", href: "/resources/glossary" },
-                  { label: "Database", href: "/resources/database" },
-                  { label: "Handbook", href: "/resources/handbook" },
-                ]
-              },
-            ].map((col, i) => (
-              <div key={i}>
-                <div className="font-semibold mb-4 text-sm uppercase tracking-wider text-[var(--cq-text-territory)]">
-                  {col.title}
-                </div>
-                <ul className="space-y-3">
-                  {col.links.map((link, j) => (
-                    <li key={j}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
               </div>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      {/* All Articles */}
+      <Section background="muted">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <h2 className="font-serif text-3xl tracking-tight">All Articles</h2>
+          <div className="flex flex-wrap gap-2">
+            {categories.map((cat, i) => (
+              <button
+                key={i}
+                className={`px-4 py-2 rounded-full text-sm transition-colors ${
+                  i === 0
+                    ? "bg-[var(--cq-button-black)] text-white"
+                    : "bg-background border border-[var(--cq-stroke-primary)] hover:border-[var(--cq-button-primary)]/30"
+                }`}
+              >
+                {cat.name} ({cat.count})
+              </button>
             ))}
           </div>
-          <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-[var(--cq-stroke-secondary)]">
-            <p className="text-sm text-[var(--cq-text-territory)]">
-              © {new Date().getFullYear()} CQ. All rights reserved.
-            </p>
-            <div className="flex items-center gap-6 mt-4 md:mt-0">
-              <Link href="/privacy-policy" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
-                Terms of Service
-              </Link>
-            </div>
-          </div>
         </div>
-      </footer>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {articles.map((article, i) => (
+            <Link
+              key={i}
+              href="#"
+              className="group p-6 rounded-2xl border border-[var(--cq-stroke-primary)] bg-background hover:border-[var(--cq-button-primary)]/30 hover:shadow-lg transition-all"
+            >
+              <Badge variant="secondary" className="mb-3 text-xs">
+                {article.category}
+              </Badge>
+              <h3 className="font-semibold mb-2 group-hover:text-[var(--cq-button-primary)] transition-colors line-clamp-2">
+                {article.title}
+              </h3>
+              <p className="text-sm text-[var(--cq-text-secondary)] mb-4 leading-relaxed line-clamp-2">
+                {article.description}
+              </p>
+              <div className="flex items-center gap-4 text-xs text-[var(--cq-text-territory)]">
+                <span className="flex items-center gap-1">
+                  <Clock className="w-3 h-3" />
+                  {article.readTime}
+                </span>
+                <span className="flex items-center gap-1">
+                  <Calendar className="w-3 h-3" />
+                  {article.date}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <Button variant="outline" size="lg">
+            Load more articles
+            <ChevronRight className="ml-2 h-4 w-4" />
+          </Button>
+        </div>
+      </Section>
+
+      <CTASection
+        variant="brand"
+        title="Ready to transform your fundraising?"
+        description="Join hundreds of fund managers using CQ to connect with investors and close deals faster."
+        primaryText="Get started free"
+        primaryHref="https://app.capq.ai/home/"
+        secondaryText="Book a demo"
+        secondaryHref="/contact"
+      />
+
+      <Footer />
     </main>
   )
 }

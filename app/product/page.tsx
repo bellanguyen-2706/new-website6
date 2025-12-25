@@ -13,7 +13,6 @@ import {
   MessageSquare,
   PieChart,
   Search,
-  Shield,
   Sparkles,
   Target,
   Users,
@@ -22,6 +21,9 @@ import {
 import Link from "next/link"
 import Image from "next/image"
 import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
+import { Section, SectionHeader } from "@/components/section"
+import { CTASection } from "@/components/cta-section"
 
 const features = [
   {
@@ -37,7 +39,7 @@ const features = [
       "Direct contact information",
       "Historical investment data",
     ],
-    image: "/product-database.png",
+    image: "/firms.png",
   },
   {
     id: "investor-matching",
@@ -52,7 +54,7 @@ const features = [
       "Sector preference analysis",
       "Geographic focus filtering",
     ],
-    image: "/Investor%20recommendation.png",
+    image: "/matching.png",
   },
   {
     id: "memo-generator",
@@ -67,7 +69,7 @@ const features = [
       "Auto-populated financials",
       "Export to PDF/DOCX",
     ],
-    image: "/product-memo.png",
+    image: "/memogeneration.png",
   },
   {
     id: "deal-management",
@@ -82,7 +84,7 @@ const features = [
       "Team collaboration",
       "Activity timeline",
     ],
-    image: "/product-pipeline.png",
+    image: "/deal-management.png",
   },
   {
     id: "data-rooms",
@@ -97,7 +99,7 @@ const features = [
       "Watermarking",
       "AI-powered search",
     ],
-    image: "/data%20room.png",
+    image: "/data-room.png",
   },
   {
     id: "crm",
@@ -112,7 +114,7 @@ const features = [
       "Email integration",
       "Relationship scoring",
     ],
-    image: "/product-crm.png",
+    image: "/contact.jpg",
   },
 ]
 
@@ -131,7 +133,7 @@ export default function ProductPage() {
       <Navigation currentPage="product" />
 
       {/* Hero Section */}
-      <section className="relative py-24">
+      <section className="relative py-16 md:py-24">
         <div className="absolute inset-0 grid-pattern opacity-30" />
         <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[var(--cq-button-primary)] rounded-full blur-[150px] opacity-[0.05]" />
 
@@ -141,7 +143,7 @@ export default function ProductPage() {
               <Sparkles className="w-3 h-3 mr-1.5" />
               Platform Overview
             </Badge>
-            <h1 className="font-serif text-5xl sm:text-6xl tracking-tight leading-[1.1] mb-6">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1] mb-6">
               The complete fundraising platform for alternative investments
             </h1>
             <p className="text-xl text-[var(--cq-text-secondary)] mb-8 leading-relaxed">
@@ -186,262 +188,176 @@ export default function ProductPage() {
 
       {/* Feature Sections */}
       {features.map((feature, index) => (
-        <section
+        <Section
           key={feature.id}
           id={feature.id}
-          className={`py-24 ${index % 2 === 1 ? "bg-[var(--cq-surface-secondary)]/30" : ""}`}
+          background={index % 2 === 1 ? "muted" : "default"}
         >
-          <div className="mx-auto max-w-6xl px-6">
-            <div className={`grid lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? "lg:grid-flow-dense" : ""}`}>
-              <div className={index % 2 === 1 ? "lg:col-start-2" : ""}>
-                <div className="inline-flex p-3 rounded-xl bg-[var(--cq-button-primary)] text-white mb-6">
-                  <feature.icon className="w-6 h-6" />
-                </div>
-                <h2 className="font-serif text-4xl tracking-tight mb-2">{feature.title}</h2>
-                <p className="text-[var(--cq-button-primary)] font-medium mb-4">{feature.subtitle}</p>
-                <p className="text-lg text-[var(--cq-text-secondary)] mb-8 leading-relaxed">
-                  {feature.description}
-                </p>
-                <ul className="space-y-3 mb-8">
-                  {feature.highlights.map((highlight, i) => (
-                    <li key={i} className="flex items-center gap-3">
-                      <div className="w-5 h-5 rounded-full bg-[var(--cq-badge-blue)] flex items-center justify-center">
-                        <Zap className="w-3 h-3 text-[var(--cq-button-primary)]" />
-                      </div>
-                      <span className="text-[var(--cq-text-secondary)]">{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Button variant="outline" className="group">
-                  Learn more
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
+          <div className={`grid lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? "lg:grid-flow-dense" : ""}`}>
+            <div className={index % 2 === 1 ? "lg:col-start-2" : ""}>
+              <div className="inline-flex p-3 rounded-xl bg-[var(--cq-button-primary)] text-white mb-6">
+                <feature.icon className="w-6 h-6" />
               </div>
-              <div className={`${index % 2 === 1 ? "lg:col-start-1 lg:row-start-1" : ""}`}>
-                <div className="relative aspect-[4/3] rounded-2xl border border-[var(--cq-stroke-primary)] overflow-hidden bg-[var(--cq-surface-secondary)]/40">
-                  <Image
-                    src={feature.image}
-                    alt={`${feature.title} product screenshot`}
-                    fill
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    className="object-contain"
-                    priority={index === 0}
-                  />
-                </div>
+              <h2 className="font-serif text-4xl tracking-tight mb-2">{feature.title}</h2>
+              <p className="text-[var(--cq-button-primary)] font-medium mb-4">{feature.subtitle}</p>
+              <p className="text-lg text-[var(--cq-text-secondary)] mb-8 leading-relaxed">
+                {feature.description}
+              </p>
+              <ul className="space-y-3 mb-8">
+                {feature.highlights.map((highlight, i) => (
+                  <li key={i} className="flex items-center gap-3">
+                    <div className="w-5 h-5 rounded-full bg-[var(--cq-badge-blue)] flex items-center justify-center">
+                      <Zap className="w-3 h-3 text-[var(--cq-button-primary)]" />
+                    </div>
+                    <span className="text-[var(--cq-text-secondary)]">{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button variant="outline" className="group">
+                Learn more
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </div>
+            <div className={`${index % 2 === 1 ? "lg:col-start-1 lg:row-start-1" : ""}`}>
+              <div
+                className={`relative aspect-[4/3] rounded-2xl border border-[var(--cq-stroke-primary)] overflow-hidden shadow-lg shadow-black/10 ${
+                  index === 0 ? "bg-white" : "bg-[var(--cq-surface-secondary)]/40"
+                }`}
+              >
+                <Image
+                  src={feature.image}
+                  alt={`${feature.title} product screenshot`}
+                  fill
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className={index === 0 ? "object-contain" : "object-cover"}
+                  priority={index === 0}
+                />
+                {index !== 0 && (
+                  <div className="absolute inset-0 bg-gradient-to-br from-black/10 to-transparent pointer-events-none" />
+                )}
               </div>
             </div>
           </div>
-        </section>
+        </Section>
       ))}
 
       {/* AI Capabilities */}
-      <section className="py-24 bg-[var(--cq-background-brand)] text-white">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <Badge className="mb-4 bg-white/10 text-white border-0">
-              <Brain className="w-3 h-3 mr-1.5" />
-              AI-Powered
-            </Badge>
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight mb-4">
-              Intelligence built into every feature
-            </h2>
-            <p className="text-xl text-white/70">
-              Our AI doesn&apos;t just automate tasks — it provides insights that help you make better decisions.
-            </p>
-          </div>
+      <Section background="brand">
+        <SectionHeader
+          badge="AI-Powered"
+          badgeIcon={<Brain className="w-3 h-3" />}
+          title="Intelligence built into every feature"
+          description="Our AI doesn't just automate tasks — it provides insights that help you make better decisions."
+          centered
+          className="text-white [&_p]:text-white/70"
+        />
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Search,
-                title: "Smart Search",
-                description: "Natural language queries across your entire database. Find investors by strategy, geography, or recent activity.",
-              },
-              {
-                icon: BarChart3,
-                title: "Predictive Analytics",
-                description: "AI-powered scoring predicts which investors are most likely to engage with your specific opportunity.",
-              },
-              {
-                icon: PieChart,
-                title: "Portfolio Analysis",
-                description: "Understand investor portfolios and identify gaps where your fund could be a perfect fit.",
-              },
-            ].map((item, i) => (
-              <div key={i} className="p-8 rounded-2xl bg-white/5 border border-white/10">
-                <div className="inline-flex p-3 rounded-xl bg-white/10 mb-6">
-                  <item.icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
-                <p className="text-white/60 leading-relaxed">{item.description}</p>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            {
+              icon: Search,
+              title: "Smart Search",
+              description: "Natural language queries across your entire database. Find investors by strategy, geography, or recent activity.",
+            },
+            {
+              icon: BarChart3,
+              title: "Predictive Analytics",
+              description: "AI-powered scoring predicts which investors are most likely to engage with your specific opportunity.",
+            },
+            {
+              icon: PieChart,
+              title: "Portfolio Analysis",
+              description: "Understand investor portfolios and identify gaps where your fund could be a perfect fit.",
+            },
+          ].map((item, i) => (
+            <div key={i} className="p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10">
+              <div className="inline-flex p-3 rounded-xl bg-white/10 mb-6">
+                <item.icon className="w-6 h-6" />
               </div>
-            ))}
-          </div>
+              <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
+              <p className="text-white/60 leading-relaxed">{item.description}</p>
+            </div>
+          ))}
         </div>
-      </section>
+      </Section>
 
       {/* Integrations */}
-      <section className="py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <Badge variant="secondary" className="mb-4">Integrations</Badge>
-            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight mb-4">
-              Works with your existing tools
+      <Section>
+        <SectionHeader
+          badge="Integrations"
+          title="Works with your existing tools"
+          description="CQ integrates seamlessly with the tools you already use, so you can get started without disrupting your workflow."
+          centered
+        />
+
+        <div className="grid grid-cols-3 md:grid-cols-6 gap-4">
+          {integrations.map((integration, i) => (
+            <div
+              key={i}
+              className="aspect-square rounded-2xl border border-[var(--cq-stroke-primary)] bg-background flex flex-col items-center justify-center gap-3 hover:border-[var(--cq-button-primary)]/30 hover:bg-[var(--cq-surface-secondary)] transition-colors"
+            >
+              <integration.icon className="w-8 h-8 text-[var(--cq-text-territory)]" />
+              <span className="text-sm text-[var(--cq-text-secondary)]">{integration.name}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* AI-Powered Due Diligence */}
+      <Section background="muted">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <Badge variant="secondary" className="mb-4">
+              <Brain className="w-3 h-3 mr-1.5" />
+              AI-Powered Due Diligence
+            </Badge>
+            <h2 className="font-serif text-4xl sm:text-5xl tracking-tight mb-6">
+              Ask AI anything about your documents
             </h2>
-            <p className="text-lg text-[var(--cq-text-secondary)]">
-              CQ integrates seamlessly with the tools you already use, so you can get started without disrupting your workflow.
+            <p className="text-lg text-[var(--cq-text-secondary)] mb-8 leading-relaxed">
+              Upload your deal documents and let AI instantly answer questions, extract key insights, and accelerate due diligence. No more manual document review.
             </p>
-          </div>
-
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-4">
-            {integrations.map((integration, i) => (
-              <div
-                key={i}
-                className="aspect-square rounded-2xl border border-[var(--cq-stroke-primary)] bg-background flex flex-col items-center justify-center gap-3 hover:border-[var(--cq-button-primary)]/30 hover:bg-[var(--cq-surface-secondary)] transition-colors"
-              >
-                <integration.icon className="w-8 h-8 text-[var(--cq-text-territory)]" />
-                <span className="text-sm text-[var(--cq-text-secondary)]">{integration.name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Security */}
-      <section className="py-24 bg-[var(--cq-surface-secondary)]/30">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <Badge variant="secondary" className="mb-4">
-                <Shield className="w-3 h-3 mr-1.5" />
-                Enterprise Security
-              </Badge>
-              <h2 className="font-serif text-4xl sm:text-5xl tracking-tight mb-6">
-                Security you can trust
-              </h2>
-              <p className="text-lg text-[var(--cq-text-secondary)] mb-8 leading-relaxed">
-                Your data security is our top priority. CQ is built with enterprise-grade security features and compliance certifications.
-              </p>
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  "SOC 2 Type II",
-                  "256-bit Encryption",
-                  "Multi-factor Auth",
-                  "Role-based Access",
-                  "Audit Logging",
-                  "Data Residency",
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-2 text-[var(--cq-text-secondary)]">
-                    <Shield className="w-4 h-4 text-[var(--cq-button-primary)]" />
-                    <span className="text-sm">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="relative aspect-square rounded-2xl bg-gradient-to-br from-[var(--cq-button-primary)]/10 to-[var(--cq-button-primary)]/5 border border-[var(--cq-stroke-primary)] flex items-center justify-center">
-              <Shield className="w-32 h-32 text-[var(--cq-button-primary)]/20" />
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                "Ask AI Chatbot",
+                "Smart Extraction",
+                "Activity Tracking",
+                "Secure Sharing",
+                "NDA Management",
+                "Audit Trails",
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-2 text-[var(--cq-text-secondary)]">
+                  <Sparkles className="w-4 h-4 text-[var(--cq-button-primary)]" />
+                  <span className="text-sm">{item}</span>
+                </div>
+              ))}
             </div>
           </div>
+          <div className="relative rounded-2xl overflow-hidden border border-[var(--cq-stroke-primary)] shadow-lg shadow-black/10 bg-[var(--cq-surface-secondary)]">
+            <Image
+              src="/duediligence.png"
+              alt="AI-powered due diligence"
+              width={600}
+              height={450}
+              className="w-full h-auto object-contain"
+              priority
+            />
+          </div>
         </div>
-      </section>
+      </Section>
 
       {/* CTA */}
-      <section className="py-24">
-        <div className="mx-auto max-w-4xl px-6 text-center">
-          <h2 className="font-serif text-4xl sm:text-5xl tracking-tight mb-6">
-            Ready to transform your fundraising?
-          </h2>
-          <p className="text-xl text-[var(--cq-text-secondary)] mb-10">
-            Join hundreds of fund managers who are closing deals faster with CQ.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button
-              asChild
-              size="lg"
-              className="h-14 px-10 text-lg bg-[var(--cq-button-primary)] hover:bg-[var(--cq-button-primary)]/90"
-            >
-              <Link href="https://app.capq.ai/home/">
-                Get started for free
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="h-14 px-10 text-lg">
-              <Link href="/contact">Talk to sales</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <CTASection
+        variant="default"
+        title="Ready to transform your fundraising?"
+        description="Join hundreds of fund managers who are closing deals faster with CQ."
+        primaryText="Get started for free"
+        primaryHref="https://app.capq.ai/home/"
+        secondaryText="Talk to sales"
+        secondaryHref="/contact"
+      />
 
-      {/* Footer */}
-      <footer className="border-t border-[var(--cq-stroke-primary)] py-16">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-            <div className="col-span-2 md:col-span-1">
-              <Image src="/cq-logo.svg" alt="CQ" width={56} height={56} className="mb-4" />
-              <p className="text-sm text-[var(--cq-text-territory)] max-w-xs">
-                AI-powered fundraising platform for alternative investments.
-              </p>
-            </div>
-            {[
-              {
-                title: "Product",
-                links: [
-                  { label: "Memo Generation", href: "/product/memo-generation" },
-                  { label: "Due Diligence", href: "/product/due-diligence" },
-                  { label: "Pricing", href: "/pricing" },
-                ]
-              },
-              {
-                title: "Company",
-                links: [
-                  { label: "About", href: "/company" },
-                  { label: "Contact", href: "/contact" },
-                ]
-              },
-              {
-                title: "Resources",
-                links: [
-                  { label: "Insights", href: "/resources/insights" },
-                  { label: "Glossary", href: "/resources/glossary" },
-                  { label: "Database", href: "/resources/database" },
-                  { label: "Handbook", href: "/resources/handbook" },
-                ]
-              },
-            ].map((col, i) => (
-              <div key={i}>
-                <div className="font-semibold mb-4 text-sm uppercase tracking-wider text-[var(--cq-text-territory)]">
-                  {col.title}
-                </div>
-                <ul className="space-y-3">
-                  {col.links.map((link, j) => (
-                    <li key={j}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-[var(--cq-stroke-secondary)]">
-            <p className="text-sm text-[var(--cq-text-territory)]">
-              © {new Date().getFullYear()} CQ. All rights reserved.
-            </p>
-            <div className="flex items-center gap-6 mt-4 md:mt-0">
-              <Link href="/privacy-policy" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
-                Terms of Service
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   )
 }

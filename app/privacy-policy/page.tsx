@@ -21,8 +21,8 @@ import {
   Building2,
 } from "lucide-react"
 import Link from "next/link"
-import Image from "next/image"
 import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
 import { useState, useEffect } from "react"
 
 const tableOfContents = [
@@ -123,7 +123,7 @@ export default function PrivacyPolicyPage() {
                     "Attend our events or webinars",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3 text-[var(--cq-text-secondary)]">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[var(--cq-button-primary)] mt-2.5 flex-shrink-0" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-[var(--cq-text-primary)] mt-2.5 flex-shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -137,8 +137,7 @@ export default function PrivacyPolicyPage() {
 
             {/* Information We Collect */}
             <section id="information-collected" className="scroll-mt-24 mb-16">
-              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)] flex items-center gap-3">
-                <Database className="w-7 h-7 text-[var(--cq-button-primary)]" />
+              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)]">
                 1. Information We Collect and Process
               </h2>
 
@@ -157,7 +156,7 @@ export default function PrivacyPolicyPage() {
                       "Provide customer testimonials",
                     ].map((item, i) => (
                       <div key={i} className="flex items-center gap-2 text-sm text-[var(--cq-text-secondary)]">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[var(--cq-button-primary)]" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-[var(--cq-text-primary)]" />
                         {item}
                       </div>
                     ))}
@@ -199,7 +198,7 @@ export default function PrivacyPolicyPage() {
                       { label: "Log Files", desc: "We collect standard internet log information when you visit our websites or use our services." },
                     ].map((item, i) => (
                       <div key={i} className="flex items-start gap-3 text-[var(--cq-text-secondary)]">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[var(--cq-button-primary)] mt-2 flex-shrink-0" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-[var(--cq-text-primary)] mt-2 flex-shrink-0" />
                         <span><strong className="text-foreground">{item.label}:</strong> {item.desc}</span>
                       </div>
                     ))}
@@ -210,24 +209,21 @@ export default function PrivacyPolicyPage() {
 
             {/* How We Use Personal Data */}
             <section id="how-we-use" className="scroll-mt-24 mb-16">
-              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)] flex items-center gap-3">
-                <FileCheck className="w-7 h-7 text-[var(--cq-button-primary)]" />
+              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)]">
                 2. How We Use Personal Data
               </h2>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
-                  { icon: Mail, text: "Communicate with you about our products and services" },
-                  { icon: RefreshCw, text: "Provide and improve our services" },
-                  { icon: Shield, text: "Secure and protect our products and users" },
-                  { icon: Globe, text: "Market and promote our services" },
-                  { icon: Scale, text: "Comply with legal obligations" },
+                  "Communicate with you about our products and services",
+                  "Provide and improve our services",
+                  "Secure and protect our products and users",
+                  "Market and promote our services",
+                  "Comply with legal obligations",
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-3 p-4 rounded-xl border border-[var(--cq-stroke-primary)] bg-background">
-                    <div className="p-2 rounded-lg bg-[var(--cq-badge-blue)]">
-                      <item.icon className="w-4 h-4 text-[var(--cq-button-primary)]" />
-                    </div>
-                    <span className="text-sm text-[var(--cq-text-secondary)]">{item.text}</span>
+                    <div className="w-2 h-2 rounded-full bg-[var(--cq-text-primary)] flex-shrink-0" />
+                    <span className="text-sm text-[var(--cq-text-secondary)]">{item}</span>
                   </div>
                 ))}
               </div>
@@ -235,8 +231,7 @@ export default function PrivacyPolicyPage() {
 
             {/* How We Share Personal Data */}
             <section id="how-we-share" className="scroll-mt-24 mb-16">
-              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)] flex items-center gap-3">
-                <Share2 className="w-7 h-7 text-[var(--cq-button-primary)]" />
+              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)]">
                 3. How We Share Personal Data
               </h2>
 
@@ -259,8 +254,7 @@ export default function PrivacyPolicyPage() {
 
             {/* International Transfers */}
             <section id="international-transfers" className="scroll-mt-24 mb-16">
-              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)] flex items-center gap-3">
-                <Globe className="w-7 h-7 text-[var(--cq-button-primary)]" />
+              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)]">
                 4. International Transfers of Personal Data
               </h2>
 
@@ -273,8 +267,7 @@ export default function PrivacyPolicyPage() {
 
             {/* Storage & Security */}
             <section id="storage-security" className="scroll-mt-24 mb-16">
-              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)] flex items-center gap-3">
-                <Lock className="w-7 h-7 text-[var(--cq-button-primary)]" />
+              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)]">
                 5. How We Store and Secure Personal Data
               </h2>
 
@@ -287,8 +280,7 @@ export default function PrivacyPolicyPage() {
 
             {/* Cookies */}
             <section id="cookies" className="scroll-mt-24 mb-16">
-              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)] flex items-center gap-3">
-                <Cookie className="w-7 h-7 text-[var(--cq-button-primary)]" />
+              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)]">
                 6. Cookies and Similar Technologies
               </h2>
 
@@ -301,8 +293,7 @@ export default function PrivacyPolicyPage() {
 
             {/* Your Privacy Rights */}
             <section id="your-rights" className="scroll-mt-24 mb-16">
-              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)] flex items-center gap-3">
-                <UserCheck className="w-7 h-7 text-[var(--cq-button-primary)]" />
+              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)]">
                 7. Your Privacy Rights and Choices
               </h2>
 
@@ -319,9 +310,7 @@ export default function PrivacyPolicyPage() {
                   "Lodging a complaint with a data protection authority",
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3 p-4 rounded-xl border border-[var(--cq-stroke-primary)] bg-background">
-                    <div className="w-6 h-6 rounded-full bg-[var(--cq-badge-blue)] flex items-center justify-center flex-shrink-0">
-                      <span className="text-xs font-semibold text-[var(--cq-button-primary)]">{i + 1}</span>
-                    </div>
+                    <div className="w-2 h-2 rounded-full bg-[var(--cq-text-primary)] mt-2 flex-shrink-0" />
                     <span className="text-sm text-[var(--cq-text-secondary)]">{item}</span>
                   </div>
                 ))}
@@ -339,8 +328,7 @@ export default function PrivacyPolicyPage() {
 
             {/* California Privacy Rights */}
             <section id="california-rights" className="scroll-mt-24 mb-16">
-              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)] flex items-center gap-3">
-                <Scale className="w-7 h-7 text-[var(--cq-button-primary)]" />
+              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)]">
                 8. California Privacy Rights
               </h2>
 
@@ -353,8 +341,7 @@ export default function PrivacyPolicyPage() {
 
             {/* Changes */}
             <section id="changes" className="scroll-mt-24 mb-16">
-              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)] flex items-center gap-3">
-                <RefreshCw className="w-7 h-7 text-[var(--cq-button-primary)]" />
+              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)]">
                 9. Changes to This Data Privacy Agreement
               </h2>
 
@@ -367,8 +354,7 @@ export default function PrivacyPolicyPage() {
 
             {/* Contact Us */}
             <section id="contact" className="scroll-mt-24 mb-16">
-              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)] flex items-center gap-3">
-                <Mail className="w-7 h-7 text-[var(--cq-button-primary)]" />
+              <h2 className="font-serif text-3xl mb-6 pb-4 border-b border-[var(--cq-stroke-primary)]">
                 10. Contact Us
               </h2>
 
@@ -378,18 +364,12 @@ export default function PrivacyPolicyPage() {
 
               <div className="grid sm:grid-cols-2 gap-4 mb-8">
                 <div className="p-6 rounded-xl border border-[var(--cq-stroke-primary)] bg-background">
-                  <div className="p-3 rounded-xl bg-[var(--cq-badge-blue)] inline-flex mb-4">
-                    <Mail className="w-5 h-5 text-[var(--cq-button-primary)]" />
-                  </div>
                   <h4 className="font-semibold mb-2">Email</h4>
                   <a href="mailto:dataprivacy@rennlabs.com" className="text-[var(--cq-text-link)] hover:underline">
                     dataprivacy@rennlabs.com
                   </a>
                 </div>
                 <div className="p-6 rounded-xl border border-[var(--cq-stroke-primary)] bg-background">
-                  <div className="p-3 rounded-xl bg-[var(--cq-badge-blue)] inline-flex mb-4">
-                    <Building2 className="w-5 h-5 text-[var(--cq-button-primary)]" />
-                  </div>
                   <h4 className="font-semibold mb-2">Mail</h4>
                   <p className="text-sm text-[var(--cq-text-secondary)]">
                     Renn Labs LLC<br />
@@ -444,7 +424,6 @@ export default function PrivacyPolicyPage() {
 
               {/* Contact CTA */}
               <div className="p-6 rounded-xl bg-[var(--cq-background-brand)] text-white">
-                <Shield className="w-8 h-8 mb-4 opacity-80" />
                 <h4 className="font-semibold mb-2">Questions?</h4>
                 <p className="text-sm text-white/70 mb-4">
                   Contact our privacy team for any questions about your data.
@@ -463,10 +442,7 @@ export default function PrivacyPolicyPage() {
       {/* CTA Section */}
       <section className="py-16 md:py-24 bg-[var(--cq-surface-secondary)]/30 border-t border-[var(--cq-stroke-primary)]">
         <div className="mx-auto max-w-4xl px-6 text-center">
-          <Badge variant="secondary" className="mb-4">
-            <Shield className="w-3 h-3 mr-1.5" />
-            Your Privacy Matters
-          </Badge>
+          <Badge variant="secondary" className="mb-4">Your Privacy Matters</Badge>
           <h2 className="font-serif text-3xl sm:text-4xl mb-4">
             Have questions about your data?
           </h2>
@@ -489,76 +465,7 @@ export default function PrivacyPolicyPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-[var(--cq-stroke-primary)] py-16">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-            <div className="col-span-2 md:col-span-1">
-              <Image src="/cq-logo.svg" alt="CQ" width={56} height={56} className="mb-4" />
-              <p className="text-sm text-[var(--cq-text-territory)] max-w-xs">
-                AI-powered fundraising platform for alternative investments.
-              </p>
-            </div>
-            {[
-              {
-                title: "Product",
-                links: [
-                  { label: "Memo Generation", href: "/product/memo-generation" },
-                  { label: "Due Diligence", href: "/product/due-diligence" },
-                  { label: "Pricing", href: "/pricing" },
-                ]
-              },
-              {
-                title: "Company",
-                links: [
-                  { label: "About", href: "/company" },
-                  { label: "Contact", href: "/contact" },
-                ]
-              },
-              {
-                title: "Resources",
-                links: [
-                  { label: "Insights", href: "/resources/insights" },
-                  { label: "Glossary", href: "/resources/glossary" },
-                  { label: "Database", href: "/resources/database" },
-                  { label: "Handbook", href: "/resources/handbook" },
-                ]
-              },
-            ].map((col, i) => (
-              <div key={i}>
-                <div className="font-semibold mb-4 text-sm uppercase tracking-wider text-[var(--cq-text-territory)]">
-                  {col.title}
-                </div>
-                <ul className="space-y-3">
-                  {col.links.map((link, j) => (
-                    <li key={j}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-[var(--cq-stroke-secondary)]">
-            <p className="text-sm text-[var(--cq-text-territory)]">
-              © {new Date().getFullYear()} CQ. All rights reserved.
-            </p>
-            <div className="flex items-center gap-6 mt-4 md:mt-0">
-              <Link href="/privacy-policy" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
-                Terms of Service
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   )
 }

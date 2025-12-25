@@ -251,11 +251,20 @@ export default function DueDiligencePage() {
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="relative order-2 lg:order-1">
-              <div className="aspect-[4/3] rounded-2xl bg-gradient-to-br from-[var(--cq-button-primary)]/10 to-[var(--cq-background-brand)]/10 border border-[var(--cq-stroke-primary)] flex items-center justify-center">
-                <div className="text-center p-8">
-                  <Search className="w-20 h-20 mx-auto mb-4 text-[var(--cq-button-primary)]" />
-                  <p className="text-lg font-medium">Due Diligence Dashboard</p>
-                  <p className="text-sm text-[var(--cq-text-territory)]">Interactive demo coming soon</p>
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[var(--cq-stroke-primary)] shadow-lg shadow-black/10">
+                <Image
+                  src="/duediligence.png"
+                  alt="Due diligence dashboard"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
+                <div className="absolute inset-0 flex items-end">
+                  <div className="w-full p-6 text-white">
+                    <p className="font-semibold text-lg">Due Diligence Dashboard</p>
+                    <p className="text-sm text-white/80">AI-assisted reviews and checklists</p>
+                  </div>
                 </div>
               </div>
             </div>

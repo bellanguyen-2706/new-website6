@@ -5,9 +5,7 @@ import { Badge } from "@/components/ui/badge"
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   Calendar,
-  CheckCircle2,
   ChevronRight,
   Clock,
   Copy,
@@ -17,7 +15,8 @@ import {
 import Link from "next/link"
 import Image from "next/image"
 import { Navigation } from "@/components/navigation"
-import { useState, useEffect } from "react"
+import { Footer } from "@/components/footer"
+import { useState, useEffect, useRef } from "react"
 
 const tableOfContents = [
   { id: "introduction", title: "Introduction", level: 1 },
@@ -57,6 +56,12 @@ const relatedArticles = [
 export default function BlogPostPage() {
   const [activeSection, setActiveSection] = useState("introduction")
   const [copied, setCopied] = useState(false)
+  const [hideSidebar, setHideSidebar] = useState(false)
+  const [sidebarOpacity, setSidebarOpacity] = useState(1)
+  const [heroVisible, setHeroVisible] = useState(true)
+  const articleRef = useRef<HTMLDivElement>(null)
+  const relatedRef = useRef<HTMLElement>(null)
+  const heroRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -78,6 +83,39 @@ export default function BlogPostPage() {
     return () => observer.disconnect()
   }, [])
 
+  // Hide sidebar when related articles come into view
+  useEffect(() => {
+    const handleScroll = () => {
+      const related = relatedRef.current
+      if (!related) return
+      const rect = related.getBoundingClientRect()
+      const start = window.innerHeight * 0.8
+      const end = window.innerHeight * 0.5
+      const t = Math.min(1, Math.max(0, (start - rect.top) / (start - end)))
+      setSidebarOpacity(1 - t)
+      setHideSidebar(rect.top <= end)
+    }
+
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
+  // Track hero visibility to keep sidebar hidden until past header/author area
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setHeroVisible(entry.isIntersecting)
+        })
+      },
+      { threshold: 0.2 }
+    )
+    const target = heroRef.current
+    if (target) observer.observe(target)
+    return () => observer.disconnect()
+  }, [])
+
   const copyLink = () => {
     navigator.clipboard.writeText(window.location.href)
     setCopied(true)
@@ -89,7 +127,7 @@ export default function BlogPostPage() {
       <Navigation currentPage="resources" />
 
       {/* Article Header */}
-      <header className="relative pt-12 pb-16 bg-[var(--cq-surface-secondary)]/30 border-b border-[var(--cq-stroke-primary)]">
+      <header ref={heroRef} className="relative pt-12 pb-16 bg-[var(--cq-surface-secondary)]/30 border-b border-[var(--cq-stroke-primary)]">
         <div className="mx-auto max-w-6xl px-6">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm text-[var(--cq-text-territory)] mb-8">
@@ -145,11 +183,54 @@ export default function BlogPostPage() {
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid lg:grid-cols-[1fr_280px] gap-12">
+      {/* Main Content Area with Sidebar */}
+      <div ref={articleRef} className="relative mx-auto max-w-6xl px-6 py-16">
+        <div className="lg:flex lg:gap-12">
+          {/* Sidebar - Left side, sticky */}
+          <aside className="hidden lg:block w-[240px] flex-shrink-0">
+            <div
+              className={`w-[240px] transition-opacity duration-300 ${
+                hideSidebar ? "opacity-0" : "opacity-100"
+              } ${heroVisible ? "relative" : "fixed top-24 left-[calc((100vw-1152px)/2)]"}`}
+              style={{
+                opacity: sidebarOpacity,
+                pointerEvents: sidebarOpacity < 0.05 ? "none" : "auto",
+              }}
+            >
+              <div className="space-y-6">
+                {/* Table of Contents */}
+                <div>
+                  <div className="flex items-center gap-2 mb-4">
+                    <List className="w-4 h-4 text-[var(--cq-text-territory)]" />
+                    <h3 className="font-semibold text-sm uppercase tracking-wider text-[var(--cq-text-territory)]">
+                      Rundown
+                    </h3>
+                  </div>
+                  <nav className="space-y-0.5 border-l-2 border-[var(--cq-stroke-primary)]">
+                    {tableOfContents.map((item) => (
+                      <a
+                        key={item.id}
+                        href={`#${item.id}`}
+                        className={`block py-1.5 text-sm transition-all -ml-[2px] border-l-2 ${
+                          item.level === 2 ? "pl-6" : "pl-4"
+                        } ${
+                          activeSection === item.id
+                            ? "border-[var(--cq-button-primary)] text-[var(--cq-text-primary)] font-medium"
+                            : "border-transparent text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] hover:border-[var(--cq-text-territory)]"
+                        }`}
+                      >
+                        {item.title}
+                      </a>
+                    ))}
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </aside>
+
           {/* Article Content */}
-          <article className="prose prose-lg max-w-none">
+          <div className="flex-1 min-w-0">
+            <article className="prose prose-lg max-w-none">
             {/* Introduction */}
             <section id="introduction" className="mb-12">
               <p className="text-xl text-[var(--cq-text-secondary)] leading-relaxed mb-6">
@@ -177,11 +258,8 @@ export default function BlogPostPage() {
               </p>
 
               <div className="bg-[var(--cq-surface-secondary)]/50 rounded-xl p-6 mb-6 border border-[var(--cq-stroke-primary)]">
-                <h4 className="font-semibold mb-4 flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-[var(--cq-button-primary)]" />
-                  Core Functions Include:
-                </h4>
-                <ul className="space-y-3">
+                <h4 className="font-semibold mb-4">Core Functions Include:</h4>
+                <ul className="space-y-2.5">
                   {[
                     "Investor relationship management and communications",
                     "Deal pipeline and portfolio tracking",
@@ -191,7 +269,7 @@ export default function BlogPostPage() {
                     "Capital call and distribution management",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3 text-[var(--cq-text-secondary)]">
-                      <CheckCircle2 className="w-5 h-5 text-[var(--cq-button-primary)] mt-0.5 flex-shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--cq-text-primary)] mt-2.5 flex-shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -238,7 +316,7 @@ export default function BlogPostPage() {
                   Real-time visibility into portfolio performance is critical for both internal
                   decision-making and investor reporting. Key capabilities include:
                 </p>
-                <ul className="space-y-3 mb-6">
+                <ul className="space-y-2.5 mb-6">
                   {[
                     "Real-time NAV calculations and performance metrics",
                     "Customizable dashboards with KPI tracking",
@@ -247,9 +325,7 @@ export default function BlogPostPage() {
                     "Scenario modeling and forecasting tools",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3 text-[var(--cq-text-secondary)]">
-                      <div className="w-6 h-6 rounded-full bg-[var(--cq-badge-blue)] flex items-center justify-center text-xs font-medium text-[var(--cq-button-primary)] flex-shrink-0">
-                        {i + 1}
-                      </div>
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--cq-text-primary)] mt-2.5 flex-shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -265,7 +341,7 @@ export default function BlogPostPage() {
                 </p>
                 <div className="bg-[var(--cq-background-brand)] text-white rounded-xl p-6 mb-6">
                   <h4 className="font-semibold mb-4">Compliance Essentials</h4>
-                  <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="grid sm:grid-cols-2 gap-3">
                     {[
                       "Automated regulatory reporting (Form PF, AIFMD, etc.)",
                       "Complete audit trails for all transactions",
@@ -274,8 +350,8 @@ export default function BlogPostPage() {
                       "Customizable approval workflows",
                       "Data retention policy enforcement",
                     ].map((item, i) => (
-                      <div key={i} className="flex items-center gap-2 text-sm">
-                        <CheckCircle2 className="w-4 h-4 text-green-400 flex-shrink-0" />
+                      <div key={i} className="flex items-start gap-2.5 text-sm">
+                        <span className="w-1.5 h-1.5 rounded-full bg-white/70 mt-2 flex-shrink-0" />
                         <span className="text-white/90">{item}</span>
                       </div>
                     ))}
@@ -370,9 +446,9 @@ export default function BlogPostPage() {
                   },
                 ].map((item, i) => (
                   <div key={i} className="flex gap-4">
-                    <div className="w-10 h-10 rounded-full bg-[var(--cq-button-primary)] text-white flex items-center justify-center font-semibold flex-shrink-0">
-                      {i + 1}
-                    </div>
+                    <span className="text-sm font-semibold text-[var(--cq-text-primary)] flex-shrink-0 mt-0.5">
+                      {i + 1}.
+                    </span>
                     <div>
                       <h4 className="font-semibold mb-1">{item.title}</h4>
                       <p className="text-[var(--cq-text-secondary)]">{item.description}</p>
@@ -493,7 +569,12 @@ export default function BlogPostPage() {
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
-                  <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10" asChild>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-white/30 text-white bg-transparent hover:bg-white/10 hover:text-white"
+                    asChild
+                  >
                     <Link href="/contact">
                       Book a demo
                     </Link>
@@ -541,56 +622,12 @@ export default function BlogPostPage() {
               </div>
             </div>
           </article>
-
-          {/* Sidebar */}
-          <aside className="hidden lg:block">
-            <div className="sticky top-24 space-y-8">
-              {/* Table of Contents */}
-              <div className="p-6 rounded-xl border border-[var(--cq-stroke-primary)] bg-background">
-                <div className="flex items-center gap-2 mb-4">
-                  <List className="w-4 h-4 text-[var(--cq-text-territory)]" />
-                  <h3 className="font-semibold text-sm uppercase tracking-wider text-[var(--cq-text-territory)]">
-                    Table of Contents
-                  </h3>
-                </div>
-                <nav className="space-y-1">
-                  {tableOfContents.map((item) => (
-                    <a
-                      key={item.id}
-                      href={`#${item.id}`}
-                      className={`block py-1.5 text-sm transition-colors ${
-                        item.level === 2 ? "pl-4" : ""
-                      } ${
-                        activeSection === item.id
-                          ? "text-[var(--cq-button-primary)] font-medium"
-                          : "text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)]"
-                      }`}
-                    >
-                      {item.title}
-                    </a>
-                  ))}
-                </nav>
-              </div>
-
-              {/* CTA Card */}
-              <div className="p-6 rounded-xl bg-[var(--cq-background-brand)] text-white">
-                <h4 className="font-semibold mb-2">Try CQ Free</h4>
-                <p className="text-sm text-white/70 mb-4">
-                  Access 150K+ investors and AI-powered tools.
-                </p>
-                <Button size="sm" className="w-full bg-white text-[var(--cq-background-brand)] hover:bg-white/90" asChild>
-                  <Link href="https://app.capq.ai/home/">
-                    Get started
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </aside>
+          </div>
         </div>
       </div>
 
       {/* Related Articles */}
-      <section className="py-16 bg-[var(--cq-surface-secondary)]/30 border-t border-[var(--cq-stroke-primary)]">
+      <section ref={relatedRef} className="py-16 bg-[var(--cq-surface-secondary)]/30 border-t border-[var(--cq-stroke-primary)]">
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex items-center justify-between mb-8">
             <h2 className="font-serif text-3xl">Related Articles</h2>
@@ -637,76 +674,7 @@ export default function BlogPostPage() {
         </Link>
       </div>
 
-      {/* Footer */}
-      <footer className="border-t border-[var(--cq-stroke-primary)] py-16">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-            <div className="col-span-2 md:col-span-1">
-              <Image src="/cq-logo.svg" alt="CQ" width={56} height={56} className="mb-4" />
-              <p className="text-sm text-[var(--cq-text-territory)] max-w-xs">
-                AI-powered fundraising platform for alternative investments.
-              </p>
-            </div>
-            {[
-              {
-                title: "Product",
-                links: [
-                  { label: "Memo Generation", href: "/product/memo-generation" },
-                  { label: "Due Diligence", href: "/product/due-diligence" },
-                  { label: "Pricing", href: "/pricing" },
-                ]
-              },
-              {
-                title: "Company",
-                links: [
-                  { label: "About", href: "/company" },
-                  { label: "Contact", href: "/contact" },
-                ]
-              },
-              {
-                title: "Resources",
-                links: [
-                  { label: "Insights", href: "/resources/insights" },
-                  { label: "Glossary", href: "/resources/glossary" },
-                  { label: "Database", href: "/resources/database" },
-                  { label: "Handbook", href: "/resources/handbook" },
-                ]
-              },
-            ].map((col, i) => (
-              <div key={i}>
-                <div className="font-semibold mb-4 text-sm uppercase tracking-wider text-[var(--cq-text-territory)]">
-                  {col.title}
-                </div>
-                <ul className="space-y-3">
-                  {col.links.map((link, j) => (
-                    <li key={j}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-[var(--cq-stroke-secondary)]">
-            <p className="text-sm text-[var(--cq-text-territory)]">
-              © {new Date().getFullYear()} CQ. All rights reserved.
-            </p>
-            <div className="flex items-center gap-6 mt-4 md:mt-0">
-              <Link href="/privacy-policy" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
-                Terms of Service
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   )
 }

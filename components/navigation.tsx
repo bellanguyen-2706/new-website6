@@ -76,9 +76,9 @@ export function Navigation({ currentPage }: NavigationProps) {
                   <NavigationMenuItem>
                     <NavigationMenuTrigger
                       className={cn(
-                        "text-sm bg-transparent hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent px-2 h-auto",
+                        "text-sm bg-transparent hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent px-2 h-auto font-normal",
                         currentPage === "product"
-                          ? "text-[var(--cq-text-primary)] font-medium"
+                          ? "text-[var(--cq-text-primary)]"
                           : "text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)]"
                       )}
                     >
@@ -142,9 +142,9 @@ export function Navigation({ currentPage }: NavigationProps) {
                   <NavigationMenuItem>
                     <NavigationMenuTrigger
                       className={cn(
-                        "text-sm bg-transparent hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent px-2 h-auto",
+                        "text-sm bg-transparent hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent px-2 h-auto font-normal",
                         currentPage === "resources"
-                          ? "text-[var(--cq-text-primary)] font-medium"
+                          ? "text-[var(--cq-text-primary)]"
                           : "text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)]"
                       )}
                     >

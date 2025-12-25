@@ -11,7 +11,7 @@ import { Navigation } from "@/components/navigation"
 
 const glossaryTerms = [
   { letter: "#", terms: [
-    { term: "2 and 20 Fee Structure", definition: "A common compensation arrangement in hedge funds and private equity where managers charge a 2% annual management fee plus 20% of profits." },
+    { term: "2 and 20 Fee Structure", definition: "A common compensation arrangement in hedge funds and private equity where managers charge a 2% annual management fee plus 20% of profits.", href: "/resources/glossary/2-and-20-fee-structure" },
     { term: "144A Securities", definition: "Securities issued under Rule 144A that can be traded among qualified institutional buyers without SEC registration." },
     { term: "3/5/10 Rule", definition: "A guideline for alternative investment allocation suggesting limiting exposure based on portfolio size and risk tolerance." },
   ]},
@@ -156,12 +156,31 @@ export default function GlossaryPage() {
                 {section.letter}
               </h2>
               <div className="space-y-6">
-                {section.terms.map((item, i) => (
-                  <div key={i} className="p-6 rounded-xl border border-[var(--cq-stroke-primary)] bg-background hover:border-[var(--cq-button-primary)]/30 transition-colors">
-                    <h3 className="font-semibold text-lg mb-2">{item.term}</h3>
-                    <p className="text-[var(--cq-text-secondary)] leading-relaxed">{item.definition}</p>
-                  </div>
-                ))}
+                {section.terms.map((item, i) => {
+                  const content = (
+                    <>
+                      <h3 className="font-semibold text-lg mb-2">{item.term}</h3>
+                      <p className="text-[var(--cq-text-secondary)] leading-relaxed">{item.definition}</p>
+                    </>
+                  )
+
+                  return item.href ? (
+                    <Link
+                      key={i}
+                      href={item.href}
+                      className="block p-6 rounded-xl border border-[var(--cq-stroke-primary)] bg-background hover:border-[var(--cq-button-primary)]/30 hover:bg-[var(--cq-surface-secondary)]/30 transition-colors group"
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1">{content}</div>
+                        <ArrowRight className="w-5 h-5 text-[var(--cq-text-territory)] group-hover:text-[var(--cq-button-primary)] group-hover:translate-x-1 transition-all flex-shrink-0 mt-1" />
+                      </div>
+                    </Link>
+                  ) : (
+                    <div key={i} className="p-6 rounded-xl border border-[var(--cq-stroke-primary)] bg-background hover:border-[var(--cq-button-primary)]/30 transition-colors">
+                      {content}
+                    </div>
+                  )
+                })}
               </div>
             </div>
           ))}
