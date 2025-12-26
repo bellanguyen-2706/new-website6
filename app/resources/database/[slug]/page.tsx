@@ -5,26 +5,22 @@ import { Metadata } from "next"
 import { Footer } from "@/components/footer"
 import {
   Building2,
-  Calendar,
   ChevronRight,
-  ExternalLink,
-  Globe,
-  Linkedin,
-  Mail,
-  MapPin,
-  Pencil,
-  Phone,
-  Search,
-  Shield,
-  Target,
-  Twitter,
-  Users,
-  Briefcase,
-  Award,
-  TrendingUp,
-  Heart,
-  FileText,
   ArrowRight,
+  Globe,
+  Mail,
+  Phone,
+  MapPin,
+  Linkedin,
+  ExternalLink,
+  Briefcase,
+  Target,
+  Calendar,
+  Users,
+  TrendingUp,
+  Shield,
+  Award,
+  BookOpen,
 } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
@@ -83,452 +79,421 @@ export default async function CompanyProfilePage({ params }: PageProps) {
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <Navigation currentPage="resources" />
 
-      {/* Hero Banner */}
-      <section className="relative py-12 md:py-16 bg-gradient-to-br from-[var(--cq-background-brand)] to-[#1a365d] text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }} />
+      {/* Breadcrumb Bar */}
+      <div className="border-b border-[var(--cq-stroke-primary)] bg-[var(--cq-surface-secondary)]/30">
+        <div className="mx-auto max-w-6xl px-6 py-3">
+          <nav className="flex items-center gap-2 text-sm text-[var(--cq-text-territory)]">
+            <Link href="/" className="hover:text-[var(--cq-text-primary)] transition-colors">
+              Home
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <Link href="/resources/database" className="hover:text-[var(--cq-text-primary)] transition-colors">
+              LP Database
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <span className="text-[var(--cq-text-primary)] font-medium">{company.name}</span>
+          </nav>
         </div>
-        <div className="relative mx-auto max-w-6xl px-6">
-          <p className="text-white/80 text-lg md:text-xl mb-2">
-            Smart deals start with the right connections
-          </p>
-          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl font-medium">
-            Find the investors who can fund your vision.
-          </h1>
-        </div>
-      </section>
+      </div>
 
       {/* Company Header */}
       <section className="py-8 md:py-12 border-b border-[var(--cq-stroke-primary)]">
         <div className="mx-auto max-w-6xl px-6">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-sm text-[var(--cq-text-territory)] mb-6">
-            <Link href="/" className="hover:text-[var(--cq-text-primary)] transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="w-4 h-4" />
-            <Link href="/resources/database" className="hover:text-[var(--cq-text-primary)] transition-colors">
-              Database
-            </Link>
-            <ChevronRight className="w-4 h-4" />
-            <span className="text-[var(--cq-text-primary)]">{company.name}</span>
-          </nav>
-
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
-            <div className="flex-1">
-              {/* Company Logo & Name */}
-              <div className="flex items-center gap-4 mb-4">
+          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+            {/* Company Identity */}
+            <div className="flex items-start gap-5">
+              {/* Logo */}
+              <div className="flex-shrink-0">
                 {company.logo_url ? (
                   <Image
                     src={company.logo_url}
                     alt={company.name}
-                    width={64}
-                    height={64}
-                    className="rounded-lg border border-[var(--cq-stroke-primary)]"
+                    width={80}
+                    height={80}
+                    className="rounded-2xl border border-[var(--cq-stroke-primary)] bg-white"
                   />
                 ) : (
-                  <div className="w-16 h-16 rounded-lg bg-[var(--cq-surface-secondary)] border border-[var(--cq-stroke-primary)] flex items-center justify-center">
-                    <Building2 className="w-8 h-8 text-[var(--cq-text-territory)]" />
+                  <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[var(--cq-button-primary)] to-[var(--cq-background-brand)] flex items-center justify-center">
+                    <Building2 className="w-10 h-10 text-white" />
                   </div>
                 )}
-                <div>
-                  <h1 className="font-serif text-2xl md:text-3xl font-medium">{company.name}</h1>
-                  <div className="flex flex-wrap gap-2 mt-2">
-                    {company.firm_types.map((type, i) => (
-                      <Badge key={i} variant="secondary" className="text-xs">
-                        {type}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
               </div>
 
-              {/* Description */}
-              <p className="text-[var(--cq-text-secondary)] leading-relaxed max-w-2xl">
-                {company.description}
-              </p>
+              {/* Name & Tags */}
+              <div>
+                <h1 className="font-serif text-2xl md:text-3xl lg:text-4xl font-medium mb-3">{company.name}</h1>
+                <div className="flex flex-wrap gap-2">
+                  {company.firm_types.map((type, i) => (
+                    <Badge
+                      key={i}
+                      className="bg-[var(--cq-badge-blue)] text-[var(--cq-button-primary)] border-0 text-xs font-medium"
+                    >
+                      {type}
+                    </Badge>
+                  ))}
+                  {company.investment_roles.slice(0, 2).map((role, i) => (
+                    <Badge key={i} variant="outline" className="text-xs">
+                      {role}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap gap-3">
-              {company.contact_information.linkedin && (
-                <Button asChild variant="outline" size="sm">
-                  <a
-                    href={company.contact_information.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Linkedin className="w-4 h-4 mr-2" />
-                    LinkedIn
-                  </a>
-                </Button>
-              )}
+            <div className="flex flex-wrap items-center gap-3">
               {company.contact_information.website && (
-                <Button asChild variant="outline" size="sm">
+                <Button asChild variant="outline" size="sm" className="gap-2">
                   <a
                     href={company.contact_information.website}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Globe className="w-4 h-4 mr-2" />
+                    <Globe className="w-4 h-4" />
                     Website
                   </a>
                 </Button>
               )}
-              <Button variant="ghost" size="sm" className="text-[var(--cq-text-territory)]">
-                <Pencil className="w-4 h-4 mr-2" />
-                Suggest an edit
+              {company.contact_information.linkedin && (
+                <Button asChild variant="outline" size="sm" className="gap-2">
+                  <a
+                    href={company.contact_information.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                    LinkedIn
+                  </a>
+                </Button>
+              )}
+              <Button
+                size="sm"
+                className="gap-2 bg-[var(--cq-button-primary)] hover:bg-[var(--cq-button-primary)]/90"
+              >
+                <Mail className="w-4 h-4" />
+                Contact
               </Button>
             </div>
           </div>
+
+          {/* Description */}
+          <p className="mt-6 text-[var(--cq-text-secondary)] leading-relaxed max-w-3xl text-lg">
+            {company.description}
+          </p>
         </div>
       </section>
 
-      {/* Main Content - Two Column Layout */}
-      <section className="py-12 md:py-16">
+      {/* Main Content */}
+      <section className="py-10 md:py-14">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="grid lg:grid-cols-3 gap-8 lg:gap-12">
-            {/* Left Column - Overview & Management */}
+          <div className="grid lg:grid-cols-3 gap-8 lg:gap-10">
+            {/* Left Column - Main Content */}
             <div className="lg:col-span-2 space-y-8">
-              {/* Overview Section */}
-              <div className="p-6 md:p-8 rounded-2xl border border-[var(--cq-stroke-primary)] bg-[var(--cq-surface-secondary)]/20">
-                <h2 className="font-serif text-xl md:text-2xl font-medium mb-6 flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-[var(--cq-button-primary)]/10">
-                    <FileText className="w-5 h-5 text-[var(--cq-button-primary)]" />
-                  </div>
-                  Overview
-                </h2>
+              {/* Quick Stats Row */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {company.establishment_year && (
+                  <QuickStat
+                    icon={Calendar}
+                    label="Founded"
+                    value={company.establishment_year}
+                  />
+                )}
+                {company.overview.ownership && (
+                  <QuickStat
+                    icon={Building2}
+                    label="Ownership"
+                    value={company.overview.ownership}
+                  />
+                )}
+                {company.overview.risk_tolerance && (
+                  <QuickStat
+                    icon={TrendingUp}
+                    label="Risk Profile"
+                    value={company.overview.risk_tolerance}
+                  />
+                )}
+                {company.investment_roles.length > 0 && (
+                  <QuickStat
+                    icon={Briefcase}
+                    label="Primary Role"
+                    value={company.investment_roles[0]}
+                  />
+                )}
+              </div>
 
-                <div className="grid sm:grid-cols-2 gap-6">
-                  {company.establishment_year && (
-                    <InfoItem
-                      icon={<Calendar className="w-4 h-4" />}
-                      label="Establishment Year"
-                      value={company.establishment_year}
-                    />
-                  )}
+              {/* Overview Card */}
+              <ContentCard title="About" icon={BookOpen}>
+                <div className="space-y-5">
                   {company.mission && (
-                    <InfoItem
-                      icon={<Target className="w-4 h-4" />}
-                      label="Mission"
-                      value={company.mission}
-                      fullWidth
-                    />
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--cq-text-territory)] mb-2">Mission</h4>
+                      <p className="text-[var(--cq-text-primary)] leading-relaxed">{company.mission}</p>
+                    </div>
                   )}
                   {company.overview.values && (
-                    <InfoItem
-                      icon={<Heart className="w-4 h-4" />}
-                      label="Values"
-                      value={company.overview.values}
-                    />
-                  )}
-                  {company.overview.ownership && (
-                    <InfoItem
-                      icon={<Building2 className="w-4 h-4" />}
-                      label="Ownership"
-                      value={company.overview.ownership}
-                    />
-                  )}
-                  {company.investment_roles.length > 0 && (
-                    <InfoItem
-                      icon={<Briefcase className="w-4 h-4" />}
-                      label="Investment Roles"
-                      value={company.investment_roles.join(", ")}
-                    />
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--cq-text-territory)] mb-2">Values</h4>
+                      <p className="text-[var(--cq-text-primary)] leading-relaxed">{company.overview.values}</p>
+                    </div>
                   )}
                   {company.overview.demographics && (
-                    <InfoItem
-                      icon={<Users className="w-4 h-4" />}
-                      label="Participant Demographics"
-                      value={company.overview.demographics}
-                    />
-                  )}
-                  {company.overview.risk_tolerance && (
-                    <InfoItem
-                      icon={<TrendingUp className="w-4 h-4" />}
-                      label="Risk Tolerance"
-                      value={company.overview.risk_tolerance}
-                    />
-                  )}
-                  {company.overview.case_studies && (
-                    <InfoItem
-                      icon={<FileText className="w-4 h-4" />}
-                      label="References / Case Studies"
-                      value={company.overview.case_studies}
-                      fullWidth
-                    />
+                    <div>
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--cq-text-territory)] mb-2">Participant Demographics</h4>
+                      <p className="text-[var(--cq-text-primary)] leading-relaxed">{company.overview.demographics}</p>
+                    </div>
                   )}
                 </div>
-              </div>
+              </ContentCard>
 
-              {/* Management / Track Record Section */}
-              <div className="p-6 md:p-8 rounded-2xl border border-[var(--cq-stroke-primary)] bg-[var(--cq-surface-secondary)]/20">
-                <h2 className="font-serif text-xl md:text-2xl font-medium mb-6 flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-[var(--cq-button-primary)]/10">
-                    <Award className="w-5 h-5 text-[var(--cq-button-primary)]" />
-                  </div>
-                  Management & Track Record
-                </h2>
-
-                <div className="space-y-6">
-                  {company.track_record.team_experience && (
-                    <InfoItem
-                      icon={<Users className="w-4 h-4" />}
-                      label="Team Experience"
-                      value={company.track_record.team_experience}
-                      fullWidth
-                    />
-                  )}
-                  {company.track_record.notable_achievements && (
-                    <InfoItem
-                      icon={<Award className="w-4 h-4" />}
-                      label="Notable Achievements"
-                      value={company.track_record.notable_achievements}
-                      fullWidth
-                    />
-                  )}
-                  {company.track_record.project_track_record && (
-                    <InfoItem
-                      icon={<TrendingUp className="w-4 h-4" />}
-                      label="Project Track Record"
-                      value={company.track_record.project_track_record}
-                      fullWidth
-                    />
-                  )}
-                  {company.investment_philosophy && (
-                    <InfoItem
-                      icon={<Target className="w-4 h-4" />}
-                      label="Investment Philosophy"
-                      value={company.investment_philosophy}
-                      fullWidth
-                    />
-                  )}
-                </div>
-              </div>
+              {/* Investment Philosophy */}
+              {company.investment_philosophy && (
+                <ContentCard title="Investment Philosophy" icon={Target}>
+                  <p className="text-[var(--cq-text-primary)] leading-relaxed">{company.investment_philosophy}</p>
+                </ContentCard>
+              )}
 
               {/* Investment Strategies */}
               {company.investment_strategies.length > 0 && (
-                <div className="p-6 md:p-8 rounded-2xl border border-[var(--cq-stroke-primary)] bg-[var(--cq-surface-secondary)]/20">
-                  <h2 className="font-serif text-xl md:text-2xl font-medium mb-6 flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-[var(--cq-button-primary)]/10">
-                      <TrendingUp className="w-5 h-5 text-[var(--cq-button-primary)]" />
-                    </div>
-                    Investment Strategies
-                  </h2>
+                <ContentCard title="Investment Strategies" icon={TrendingUp}>
                   <div className="flex flex-wrap gap-2">
                     {company.investment_strategies.map((strategy, i) => (
-                      <Badge key={i} variant="outline" className="px-4 py-2">
+                      <span
+                        key={i}
+                        className="inline-flex px-4 py-2 rounded-lg text-sm font-medium bg-[var(--cq-surface-secondary)] border border-[var(--cq-stroke-primary)] text-[var(--cq-text-primary)]"
+                      >
                         {strategy}
-                      </Badge>
+                      </span>
                     ))}
                   </div>
-                </div>
+                </ContentCard>
+              )}
+
+              {/* Track Record */}
+              {(company.track_record.team_experience || company.track_record.notable_achievements || company.track_record.project_track_record) && (
+                <ContentCard title="Track Record" icon={Award}>
+                  <div className="space-y-5">
+                    {company.track_record.team_experience && (
+                      <div>
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--cq-text-territory)] mb-2">Team Experience</h4>
+                        <p className="text-[var(--cq-text-primary)] leading-relaxed">{company.track_record.team_experience}</p>
+                      </div>
+                    )}
+                    {company.track_record.notable_achievements && (
+                      <div>
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--cq-text-territory)] mb-2">Notable Achievements</h4>
+                        <p className="text-[var(--cq-text-primary)] leading-relaxed">{company.track_record.notable_achievements}</p>
+                      </div>
+                    )}
+                    {company.track_record.project_track_record && (
+                      <div>
+                        <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--cq-text-territory)] mb-2">Project Track Record</h4>
+                        <p className="text-[var(--cq-text-primary)] leading-relaxed">{company.track_record.project_track_record}</p>
+                      </div>
+                    )}
+                  </div>
+                </ContentCard>
               )}
 
               {/* FAQ Section */}
               {company.faq.length > 0 && (
-                <div className="p-6 md:p-8 rounded-2xl border border-[var(--cq-stroke-primary)] bg-[var(--cq-surface-secondary)]/20">
-                  <h2 className="font-serif text-xl md:text-2xl font-medium mb-6">
-                    Frequently Asked Questions
-                  </h2>
-                  <div className="space-y-6">
+                <ContentCard title="Frequently Asked Questions" icon={BookOpen}>
+                  <div className="divide-y divide-[var(--cq-stroke-primary)]">
                     {company.faq.map((item, i) => (
-                      <div key={i} className="border-b border-[var(--cq-stroke-primary)] pb-6 last:border-0 last:pb-0">
-                        <h3 className="font-medium text-[var(--cq-text-primary)] mb-2">
+                      <div key={i} className={`${i > 0 ? 'pt-5' : ''} ${i < company.faq.length - 1 ? 'pb-5' : ''}`}>
+                        <h4 className="font-semibold text-[var(--cq-text-primary)] mb-2">
                           {item.question}
-                        </h3>
+                        </h4>
                         <p className="text-[var(--cq-text-secondary)] text-sm leading-relaxed">
                           {item.answer}
                         </p>
                       </div>
                     ))}
                   </div>
-                </div>
+                </ContentCard>
               )}
             </div>
 
-            {/* Right Column - Contact & Legal */}
+            {/* Right Column - Sidebar */}
             <div className="space-y-6">
-              {/* Legal & Compliance */}
-              {company.legal_and_compliance.registration && (
-                <div className="p-6 rounded-2xl border border-[var(--cq-stroke-primary)] bg-[var(--cq-surface-secondary)]/20">
-                  <h3 className="font-semibold mb-4 flex items-center gap-2">
-                    <Shield className="w-5 h-5 text-[var(--cq-button-primary)]" />
-                    Legal & Compliance
-                  </h3>
-                  <p className="text-sm text-[var(--cq-text-secondary)]">
-                    {company.legal_and_compliance.registration}
-                  </p>
-                  {company.legal_and_compliance.compliance_notes && (
-                    <p className="text-sm text-[var(--cq-text-territory)] mt-2">
-                      {company.legal_and_compliance.compliance_notes}
-                    </p>
-                  )}
-                </div>
-              )}
-
-              {/* Contact Information */}
-              <div className="p-6 rounded-2xl border border-[var(--cq-stroke-primary)] bg-[var(--cq-surface-secondary)]/20">
-                <h3 className="font-semibold mb-4 flex items-center gap-2">
-                  <Mail className="w-5 h-5 text-[var(--cq-button-primary)]" />
-                  Contact Information
-                </h3>
-                <div className="space-y-4">
-                  {company.contact_information.email && (
-                    <div className="flex items-start gap-3">
-                      <Mail className="w-4 h-4 mt-1 text-[var(--cq-text-territory)]" />
-                      <a
-                        href={`mailto:${company.contact_information.email}`}
-                        className="text-sm text-[var(--cq-text-link)] hover:underline break-all"
-                      >
-                        {company.contact_information.email}
-                      </a>
-                    </div>
-                  )}
-                  {company.contact_information.phone && (
-                    <div className="flex items-start gap-3">
-                      <Phone className="w-4 h-4 mt-1 text-[var(--cq-text-territory)]" />
-                      <a
-                        href={`tel:${company.contact_information.phone}`}
-                        className="text-sm text-[var(--cq-text-secondary)]"
-                      >
-                        {company.contact_information.phone}
-                      </a>
-                    </div>
-                  )}
-                  {company.contact_information.twitter && (
-                    <div className="flex items-start gap-3">
-                      <Twitter className="w-4 h-4 mt-1 text-[var(--cq-text-territory)]" />
-                      <a
-                        href={company.contact_information.twitter}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-[var(--cq-text-link)] hover:underline"
-                      >
-                        Twitter
-                      </a>
-                    </div>
-                  )}
-                </div>
+              {/* Get Full Access Card */}
+              <div className="p-6 rounded-2xl bg-gradient-to-br from-[var(--cq-background-brand)] to-[#1a365d] text-white">
+                <h3 className="font-semibold text-lg mb-2">Get Full Profile</h3>
+                <p className="text-white/70 text-sm mb-4 leading-relaxed">
+                  Access complete investment history, team details, portfolio companies, and direct contact information.
+                </p>
+                <Button
+                  asChild
+                  size="sm"
+                  className="w-full bg-white text-[var(--cq-background-brand)] hover:bg-white/90"
+                >
+                  <Link href="https://app.capq.ai/home/">
+                    Unlock Full Access
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Link>
+                </Button>
               </div>
 
-              {/* Address with Map Placeholder */}
-              {company.contact_information.address && (
-                <div className="p-6 rounded-2xl border border-[var(--cq-stroke-primary)] bg-[var(--cq-surface-secondary)]/20">
-                  <h3 className="font-semibold mb-4 flex items-center gap-2">
-                    <MapPin className="w-5 h-5 text-[var(--cq-button-primary)]" />
-                    Address
-                  </h3>
-                  <p className="text-sm text-[var(--cq-text-secondary)] mb-4">
-                    {company.contact_information.address}
-                  </p>
-                  {/* Map placeholder */}
-                  <div className="aspect-video rounded-lg bg-[var(--cq-surface-secondary)] border border-[var(--cq-stroke-primary)] flex items-center justify-center">
-                    <div className="text-center text-[var(--cq-text-territory)]">
-                      <MapPin className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                      <p className="text-xs">Map view</p>
-                    </div>
-                  </div>
+              {/* Contact Information */}
+              <SidebarCard title="Contact Information">
+                <div className="space-y-4">
+                  {company.contact_information.email && (
+                    <ContactItem
+                      icon={Mail}
+                      label="Email"
+                      value={company.contact_information.email}
+                      href={`mailto:${company.contact_information.email}`}
+                    />
+                  )}
+                  {company.contact_information.phone && (
+                    <ContactItem
+                      icon={Phone}
+                      label="Phone"
+                      value={company.contact_information.phone}
+                      href={`tel:${company.contact_information.phone}`}
+                    />
+                  )}
+                  {company.contact_information.website && (
+                    <ContactItem
+                      icon={Globe}
+                      label="Website"
+                      value={new URL(company.contact_information.website).hostname}
+                      href={company.contact_information.website}
+                      external
+                    />
+                  )}
+                  {company.contact_information.linkedin && (
+                    <ContactItem
+                      icon={Linkedin}
+                      label="LinkedIn"
+                      value="Company Profile"
+                      href={company.contact_information.linkedin}
+                      external
+                    />
+                  )}
                 </div>
+              </SidebarCard>
+
+              {/* Address */}
+              {company.contact_information.address && (
+                <SidebarCard title="Headquarters">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-4 h-4 text-[var(--cq-text-territory)] flex-shrink-0 mt-0.5" />
+                    <p className="text-sm text-[var(--cq-text-primary)] leading-relaxed">
+                      {company.contact_information.address}
+                    </p>
+                  </div>
+                </SidebarCard>
               )}
 
-              {/* Similar Investor Firms */}
+              {/* Legal & Compliance */}
+              {company.legal_and_compliance.registration && (
+                <SidebarCard title="Legal & Compliance">
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3">
+                      <Shield className="w-4 h-4 text-[var(--cq-text-territory)] flex-shrink-0 mt-0.5" />
+                      <p className="text-sm text-[var(--cq-text-primary)] leading-relaxed">
+                        {company.legal_and_compliance.registration}
+                      </p>
+                    </div>
+                    {company.legal_and_compliance.compliance_notes && (
+                      <p className="text-xs text-[var(--cq-text-territory)] pl-7">
+                        {company.legal_and_compliance.compliance_notes}
+                      </p>
+                    )}
+                  </div>
+                </SidebarCard>
+              )}
+
+              {/* Similar Firms */}
               {(similarCompanies.length > 0 || company.similar_firms.length > 0) && (
-                <div className="p-6 rounded-2xl border border-[var(--cq-stroke-primary)] bg-[var(--cq-surface-secondary)]/20">
-                  <h3 className="font-semibold mb-4">Similar Investor Firms</h3>
-                  <ul className="space-y-3">
+                <SidebarCard title="Similar Firms">
+                  <ul className="space-y-2">
                     {similarCompanies.length > 0 ? (
                       similarCompanies.slice(0, 5).map((firm) => (
                         <li key={firm.id}>
                           <Link
                             href={`/resources/database/${firm.slug}`}
-                            className="flex items-center justify-between text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-button-primary)] transition-colors group"
+                            className="group flex items-center justify-between p-2 -mx-2 rounded-lg hover:bg-[var(--cq-surface-secondary)] transition-colors"
                           >
-                            <span>{firm.name}</span>
-                            <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <span className="text-sm text-[var(--cq-text-primary)] group-hover:text-[var(--cq-button-primary)] transition-colors">
+                              {firm.name}
+                            </span>
+                            <ChevronRight className="w-4 h-4 text-[var(--cq-text-territory)] opacity-0 group-hover:opacity-100 transition-opacity" />
                           </Link>
                         </li>
                       ))
                     ) : (
                       company.similar_firms.slice(0, 5).map((firmName, i) => (
-                        <li key={i} className="text-sm text-[var(--cq-text-secondary)]">
+                        <li key={i} className="text-sm text-[var(--cq-text-secondary)] py-1">
                           {firmName}
                         </li>
                       ))
                     )}
                   </ul>
-                </div>
+                  <Link
+                    href="/resources/database"
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[var(--cq-button-primary)] hover:underline"
+                  >
+                    Browse all firms
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </SidebarCard>
               )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* View Full Profile CTA */}
-      <section className="py-12 md:py-16 bg-[var(--cq-surface-secondary)]/30 border-y border-[var(--cq-stroke-primary)]">
-        <div className="mx-auto max-w-6xl px-6 text-center">
-          <h2 className="font-serif text-2xl md:text-3xl font-medium mb-4">
-            View Full Company Profile
-          </h2>
-          <p className="text-[var(--cq-text-secondary)] mb-6 max-w-xl mx-auto">
-            Get complete access to {company.name}&apos;s investment history, team details, portfolio companies, and more.
-          </p>
-          <Button size="lg" className="bg-[var(--cq-button-primary)] hover:bg-[var(--cq-button-primary)]/90">
-            Request Full Profile
-            <ArrowRight className="ml-2 w-5 h-5" />
-          </Button>
-        </div>
-      </section>
-
-      {/* Search Firms Section */}
-      <section className="py-12 md:py-16">
+      {/* Single CTA Section */}
+      <section className="py-16 md:py-20 bg-[var(--cq-surface-secondary)]/50 border-t border-[var(--cq-stroke-primary)]">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="text-center mb-8">
-            <h2 className="font-serif text-2xl md:text-3xl font-medium mb-4">
-              Search firms
-            </h2>
-            <p className="text-[var(--cq-text-secondary)]">
-              Explore our database of 40,000+ investment firms
-            </p>
-          </div>
-          <div className="relative max-w-lg mx-auto">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--cq-text-territory)]" />
-            <input
-              type="text"
-              placeholder="Search firms..."
-              className="w-full h-14 pl-12 pr-4 rounded-xl border border-[var(--cq-stroke-primary)] bg-background focus:outline-none focus:ring-2 focus:ring-[var(--cq-button-primary)]/20 focus:border-[var(--cq-button-primary)]"
-            />
-          </div>
-          <div className="text-center mt-6">
-            <Link
-              href="/resources/database"
-              className="text-sm text-[var(--cq-text-link)] hover:underline"
-            >
-              Browse all firms →
-            </Link>
-          </div>
-        </div>
-      </section>
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            {/* Left - Text */}
+            <div>
+              <Badge className="mb-4 bg-[var(--cq-badge-blue)] text-[var(--cq-button-primary)] border-0">
+                <Users className="w-3 h-3 mr-1.5" />
+                LP Database
+              </Badge>
+              <h2 className="font-serif text-3xl md:text-4xl font-medium mb-4">
+                Access 150,000+ investor profiles
+              </h2>
+              <p className="text-[var(--cq-text-secondary)] text-lg leading-relaxed mb-6">
+                Get complete access to our database of investment firms with detailed profiles, contact information, investment preferences, and AI-powered matching.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <Button
+                  asChild
+                  size="lg"
+                  className="bg-[var(--cq-button-black)] hover:bg-[var(--cq-button-black)]/90"
+                >
+                  <Link href="https://app.capq.ai/home/">
+                    Start free trial
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="lg">
+                  <Link href="/contact">Book a demo</Link>
+                </Button>
+              </div>
+            </div>
 
-      {/* Want Full Database CTA */}
-      <section className="py-16 md:py-24 bg-[var(--cq-background-brand)] text-white">
-        <div className="mx-auto max-w-6xl px-6 text-center">
-          <h2 className="font-serif text-3xl md:text-4xl font-medium mb-4">
-            Want the full database?
-          </h2>
-          <p className="text-white/70 mb-8 max-w-xl mx-auto">
-            Get complete access to our database of 40,000+ investment firms with detailed profiles, contact information, and investment preferences.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-[var(--cq-background-brand)] hover:bg-white/90">
-              Get Started
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-            <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10">
-              Book a Demo
-            </Button>
+            {/* Right - Stats */}
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { value: "150K+", label: "Investor Profiles" },
+                { value: "40K+", label: "Investment Firms" },
+                { value: "10x", label: "Faster Fundraising" },
+                { value: "500+", label: "Fund Managers" },
+              ].map((stat, i) => (
+                <div
+                  key={i}
+                  className="p-5 rounded-2xl bg-background border border-[var(--cq-stroke-primary)]"
+                >
+                  <div className="font-serif text-2xl md:text-3xl text-[var(--cq-button-primary)] mb-1">{stat.value}</div>
+                  <div className="text-xs text-[var(--cq-text-territory)] uppercase tracking-wider">{stat.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -538,25 +503,95 @@ export default async function CompanyProfilePage({ params }: PageProps) {
   )
 }
 
-// Helper component for info items
-function InfoItem({
-  icon,
+// ============================================================================
+// HELPER COMPONENTS
+// ============================================================================
+
+function QuickStat({
+  icon: Icon,
   label,
   value,
-  fullWidth = false,
 }: {
-  icon: React.ReactNode
+  icon: React.ComponentType<{ className?: string }>
   label: string
   value: string
-  fullWidth?: boolean
 }) {
   return (
-    <div className={fullWidth ? "sm:col-span-2" : ""}>
-      <div className="flex items-center gap-2 text-xs text-[var(--cq-text-territory)] uppercase tracking-wider mb-1">
-        {icon}
-        {label}
+    <div className="p-4 rounded-xl border border-[var(--cq-stroke-primary)] bg-[var(--cq-surface-secondary)]/30">
+      <div className="flex items-center gap-2 text-[var(--cq-text-territory)] mb-1">
+        <Icon className="w-3.5 h-3.5" />
+        <span className="text-xs uppercase tracking-wider">{label}</span>
       </div>
-      <p className="text-sm text-[var(--cq-text-primary)] leading-relaxed">{value}</p>
+      <p className="font-medium text-[var(--cq-text-primary)] truncate">{value}</p>
     </div>
+  )
+}
+
+function ContentCard({
+  title,
+  icon: Icon,
+  children,
+}: {
+  title: string
+  icon: React.ComponentType<{ className?: string }>
+  children: React.ReactNode
+}) {
+  return (
+    <div className="p-6 md:p-8 rounded-2xl border border-[var(--cq-stroke-primary)] bg-background">
+      <div className="flex items-center gap-3 mb-6">
+        <div className="p-2 rounded-lg bg-[var(--cq-surface-secondary)] border border-[var(--cq-stroke-primary)]">
+          <Icon className="w-5 h-5 text-[var(--cq-text-primary)]" />
+        </div>
+        <h2 className="font-serif text-xl md:text-2xl font-medium">{title}</h2>
+      </div>
+      {children}
+    </div>
+  )
+}
+
+function SidebarCard({
+  title,
+  children,
+}: {
+  title: string
+  children: React.ReactNode
+}) {
+  return (
+    <div className="p-5 rounded-2xl border border-[var(--cq-stroke-primary)] bg-background">
+      <h3 className="font-semibold text-sm mb-4">{title}</h3>
+      {children}
+    </div>
+  )
+}
+
+function ContactItem({
+  icon: Icon,
+  label,
+  value,
+  href,
+  external = false,
+}: {
+  icon: React.ComponentType<{ className?: string }>
+  label: string
+  value: string
+  href: string
+  external?: boolean
+}) {
+  return (
+    <a
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      className="group flex items-start gap-3 hover:text-[var(--cq-button-primary)] transition-colors"
+    >
+      <Icon className="w-4 h-4 text-[var(--cq-text-territory)] flex-shrink-0 mt-0.5 group-hover:text-[var(--cq-button-primary)] transition-colors" />
+      <div className="min-w-0">
+        <p className="text-xs text-[var(--cq-text-territory)]">{label}</p>
+        <p className="text-sm text-[var(--cq-text-primary)] group-hover:text-[var(--cq-button-primary)] transition-colors truncate">
+          {value}
+          {external && <ExternalLink className="inline w-3 h-3 ml-1 opacity-50" />}
+        </p>
+      </div>
+    </a>
   )
 }

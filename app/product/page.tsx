@@ -27,94 +27,116 @@ import { CTASection } from "@/components/cta-section"
 
 const features = [
   {
-    id: "investor-database",
+    id: "lp-database",
     icon: Database,
-    title: "AI Investor Database",
-    subtitle: "150,000+ Curated Profiles",
+    title: "LP Database",
+    subtitle: "150K+ investor profiles & mandates",
     description:
-      "Access the most comprehensive database of institutional investors, family offices, and high-net-worth individuals. Our AI continuously updates and enriches profiles with investment preferences, recent activity, and contact information.",
+      "Find allocators fast with AI-enriched profiles, mandates, and contact-ready data across institutional LPs and family offices.",
     highlights: [
-      "Real-time profile updates",
-      "Investment preference tracking",
-      "Direct contact information",
-      "Historical investment data",
+      "Institutional & family office coverage",
+      "Mandates, preferences, and activity",
+      "Contact-ready details, always fresh",
     ],
     image: "/firms.png",
   },
   {
-    id: "investor-matching",
+    id: "ai-matching",
     icon: Target,
-    title: "Smart Investor Matching",
-    subtitle: "AI-Powered Recommendations",
+    title: "AI Matching",
+    subtitle: "Score & rank investor fit",
     description:
-      "Our proprietary matching algorithm analyzes your fund strategy, track record, and deal criteria to surface the most relevant investors. Stop wasting time on misaligned prospects.",
+      "Score alignment automatically—strategy, ticket size, geography, and sector—so you spend time only on the right LPs.",
     highlights: [
-      "Strategy alignment scoring",
-      "Ticket size matching",
-      "Sector preference analysis",
-      "Geographic focus filtering",
+      "Fit scoring across mandate signals",
+      "Ranked shortlists by deal criteria",
+      "Instant filters for stage & geography",
     ],
     image: "/matching.png",
   },
   {
-    id: "memo-generator",
-    icon: FileText,
-    title: "Investment Memo Generator",
-    subtitle: "Professional Documents in Seconds",
+    id: "cold-email",
+    icon: Mail,
+    title: "Cold Email",
+    subtitle: "Personalized outreach sequences",
     description:
-      "Generate polished investment memos, teasers, and pitch materials with AI. Simply input your deal details and let CQ create institutional-quality documents that impress investors.",
+      "Launch personalized cadences to target LPs with AI-written copy tuned to each mandate and stage of your process.",
     highlights: [
-      "Multiple template formats",
-      "Brand customization",
-      "Auto-populated financials",
-      "Export to PDF/DOCX",
+      "Sequenced outreach by segment",
+      "AI-personalized messaging",
+      "Engagement tracking & replies",
     ],
-    image: "/memogeneration.png",
+    image: "/contact.jpg",
   },
   {
-    id: "deal-management",
-    icon: LineChart,
-    title: "Deal Pipeline Management",
-    subtitle: "Centralized Deal Tracking",
-    description:
-      "Manage your entire deal flow from a single dashboard. Track investor engagement, monitor pitch deck views, and collaborate with your team in real-time.",
-    highlights: [
-      "Visual pipeline view",
-      "Engagement analytics",
-      "Team collaboration",
-      "Activity timeline",
-    ],
-    image: "/deal-management.png",
-  },
-  {
-    id: "data-rooms",
+    id: "data-room",
     icon: FolderLock,
-    title: "Secure Data Rooms",
-    subtitle: "Enterprise-Grade Security",
+    title: "Data Room",
+    subtitle: "Secure document sharing",
     description:
-      "Share sensitive documents with confidence. Our AI-enhanced data rooms provide granular access controls, audit trails, and intelligent document organization for seamless due diligence.",
+      "Secure, branded rooms with granular permissions, watermarks, and audit trails—ready for diligence-grade sharing.",
     highlights: [
-      "Granular permissions",
-      "View tracking & analytics",
-      "Watermarking",
-      "AI-powered search",
+      "Granular access controls",
+      "Watermarks & audit trails",
+      "Branded LP experience",
     ],
     image: "/data-room.png",
   },
   {
-    id: "crm",
-    icon: Users,
-    title: "LP Relationship Management",
-    subtitle: "Nurture Your Network",
+    id: "ai-qa",
+    icon: MessageSquare,
+    title: "AI Q&A",
+    subtitle: "24/7 investor question handling",
     description:
-      "Build lasting relationships with your investor network. Track all communications, set follow-up reminders, and maintain detailed notes on every interaction.",
+      "Handle investor questions instantly with AI answers grounded in your data room, keeping conversations moving around the clock.",
     highlights: [
-      "Communication history",
-      "Automated reminders",
-      "Email integration",
-      "Relationship scoring",
+      "Context from your documents",
+      "Instant responses to LP questions",
+      "Searchable Q&A history",
     ],
-    image: "/contact.jpg",
+    image: "/ask-ai.png",
+  },
+  {
+    id: "nda-signing",
+    icon: FileText,
+    title: "NDA Signing",
+    subtitle: "Gate access without manual chasing",
+    description:
+      "Gate sensitive materials with automated NDA collection and tracking—no more manual chasing before sharing docs.",
+    highlights: [
+      "Automated NDA requests",
+      "Signature tracking",
+      "Access gating controls",
+    ],
+    image: "/nda-setting.png",
+  },
+  {
+    id: "lp-portal",
+    icon: Users,
+    title: "LP Portal",
+    subtitle: "Branded investor experience",
+    description:
+      "Deliver a polished LP portal with your branding, organized updates, and self-serve access to key materials.",
+    highlights: [
+      "Branded LP workspace",
+      "Updates and notices in one place",
+      "Self-serve access for LPs",
+    ],
+    image: "/my-deal.png",
+  },
+  {
+    id: "commitment-tracking",
+    icon: LineChart,
+    title: "Commitment Tracking",
+    subtitle: "From soft-circle to hard commit",
+    description:
+      "Track commitments from initial interest through close with clear status, tasks, and team visibility.",
+    highlights: [
+      "Soft to hard commit pipeline",
+      "Tasking and reminders",
+      "Team visibility and notes",
+    ],
+    image: "/deal-management.png",
   },
 ]
 
@@ -195,7 +217,7 @@ export default function ProductPage() {
         >
           <div className={`grid lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? "lg:grid-flow-dense" : ""}`}>
             <div className={index % 2 === 1 ? "lg:col-start-2" : ""}>
-              <div className="inline-flex p-3 rounded-xl bg-[var(--cq-button-primary)] text-white mb-6">
+              <div className="inline-flex p-3 rounded-xl border border-[var(--cq-stroke-primary)] bg-[var(--cq-surface-secondary)] text-[var(--cq-text-primary)] mb-6">
                 <feature.icon className="w-6 h-6" />
               </div>
               <h2 className="font-serif text-4xl tracking-tight mb-2">{feature.title}</h2>
@@ -213,15 +235,20 @@ export default function ProductPage() {
                   </li>
                 ))}
               </ul>
-              <Button variant="outline" className="group">
-                Learn more
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              <Button variant="outline" className="group" asChild>
+                <Link href={`/product/${feature.id}`}>
+                  Learn more
+                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </Button>
             </div>
             <div className={`${index % 2 === 1 ? "lg:col-start-1 lg:row-start-1" : ""}`}>
+              {/** Use contain for tall/narrow assets like the LP Portal image to show the full frame. */} 
               <div
                 className={`relative aspect-[4/3] rounded-2xl border border-[var(--cq-stroke-primary)] overflow-hidden shadow-lg shadow-black/10 ${
-                  index === 0 ? "bg-white" : "bg-[var(--cq-surface-secondary)]/40"
+                  feature.id === "lp-portal" || feature.id === "nda-signing" || index === 0
+                    ? "bg-white"
+                    : "bg-[var(--cq-surface-secondary)]/40"
                 }`}
               >
                 <Image
@@ -229,7 +256,11 @@ export default function ProductPage() {
                   alt={`${feature.title} product screenshot`}
                   fill
                   sizes="(min-width: 1024px) 560px, 100vw"
-                  className={index === 0 ? "object-contain" : "object-cover"}
+                  className={
+                    feature.id === "lp-portal" || feature.id === "nda-signing" || index === 0
+                      ? "object-contain"
+                      : "object-cover"
+                  }
                   priority={index === 0}
                 />
                 {index !== 0 && (

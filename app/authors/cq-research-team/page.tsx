@@ -12,6 +12,7 @@ import {
 import Link from "next/link"
 import Image from "next/image"
 import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
 
 const authorArticles = [
   {
@@ -21,6 +22,7 @@ const authorArticles = [
     readTime: "12 min read",
     date: "Dec 2024",
     href: "/resources/insights/fund-management-software-guide",
+    image: "/blog1.jpg",
   },
   {
     category: "Industry Trends",
@@ -29,6 +31,7 @@ const authorArticles = [
     readTime: "10 min read",
     date: "Dec 2024",
     href: "#",
+    image: "/blog2.png",
   },
   {
     category: "Private Equity",
@@ -37,6 +40,7 @@ const authorArticles = [
     readTime: "15 min read",
     date: "Nov 2024",
     href: "#",
+    image: "/blog3.png",
   },
   {
     category: "Technology",
@@ -45,6 +49,7 @@ const authorArticles = [
     readTime: "8 min read",
     date: "Nov 2024",
     href: "#",
+    image: "/blog4.jpg",
   },
   {
     category: "Cloud Solutions",
@@ -53,6 +58,7 @@ const authorArticles = [
     readTime: "7 min read",
     date: "Nov 2024",
     href: "#",
+    image: "/blog5.webp",
   },
   {
     category: "Alternative Investments",
@@ -61,6 +67,7 @@ const authorArticles = [
     readTime: "10 min read",
     date: "Oct 2024",
     href: "#",
+    image: "/blog6.webp",
   },
 ]
 
@@ -167,8 +174,14 @@ export default function AuthorPage() {
                   className="group flex gap-6 p-6 rounded-xl border border-[var(--cq-stroke-primary)] bg-background hover:border-[var(--cq-button-primary)]/30 hover:shadow-lg transition-all"
                 >
                   {/* Thumbnail */}
-                  <div className="hidden sm:flex w-32 h-24 rounded-lg bg-gradient-to-br from-[var(--cq-button-primary)]/10 to-[var(--cq-background-brand)]/10 items-center justify-center flex-shrink-0">
-                    <BookOpen className="w-8 h-8 text-[var(--cq-button-primary)]/50" />
+                  <div className="hidden sm:block w-32 h-24 rounded-lg overflow-hidden border border-[var(--cq-stroke-primary)] flex-shrink-0 relative">
+                    <Image
+                      src={article.image}
+                      alt={article.title}
+                      fill
+                      sizes="128px"
+                      className="object-cover"
+                    />
                   </div>
 
                   {/* Content */}
@@ -259,76 +272,7 @@ export default function AuthorPage() {
         </div>
       </div>
 
-      {/* Footer */}
-      <footer className="border-t border-[var(--cq-stroke-primary)] py-16">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-            <div className="col-span-2 md:col-span-1">
-              <Image src="/cq-logo.svg" alt="CQ" width={56} height={56} className="mb-4" />
-              <p className="text-sm text-[var(--cq-text-territory)] max-w-xs">
-                AI-powered fundraising platform for alternative investments.
-              </p>
-            </div>
-            {[
-              {
-                title: "Product",
-                links: [
-                  { label: "Memo Generation", href: "/product/memo-generation" },
-                  { label: "Due Diligence", href: "/product/due-diligence" },
-                  { label: "Pricing", href: "/pricing" },
-                ]
-              },
-              {
-                title: "Company",
-                links: [
-                  { label: "About", href: "/company" },
-                  { label: "Contact", href: "/contact" },
-                ]
-              },
-              {
-                title: "Resources",
-                links: [
-                  { label: "Insights", href: "/resources/insights" },
-                  { label: "Glossary", href: "/resources/glossary" },
-                  { label: "Database", href: "/resources/database" },
-                  { label: "Handbook", href: "/resources/handbook" },
-                ]
-              },
-            ].map((col, i) => (
-              <div key={i}>
-                <div className="font-semibold mb-4 text-sm uppercase tracking-wider text-[var(--cq-text-territory)]">
-                  {col.title}
-                </div>
-                <ul className="space-y-3">
-                  {col.links.map((link, j) => (
-                    <li key={j}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)] transition-colors"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-[var(--cq-stroke-secondary)]">
-            <p className="text-sm text-[var(--cq-text-territory)]">
-              © {new Date().getFullYear()} CQ. All rights reserved.
-            </p>
-            <div className="flex items-center gap-6 mt-4 md:mt-0">
-              <Link href="/privacy-policy" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="#" className="text-sm text-[var(--cq-text-territory)] hover:text-[var(--cq-text-primary)] transition-colors">
-                Terms of Service
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   )
 }

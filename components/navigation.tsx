@@ -9,26 +9,100 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
-import { FileText, Search, TrendingUp, BookOpen, Database, BookMarked } from "lucide-react"
+import {
+  TrendingUp,
+  BookOpen,
+  Database,
+  BookMarked,
+  Menu,
+  X,
+  ChevronDown,
+  Mail,
+  FolderOpen,
+  MessageSquare,
+  FileSignature,
+  Building2,
+  TrendingUp as ChartLine,
+  CircleDot,
+  HelpCircle,
+  Users,
+  Newspaper,
+  Phone,
+} from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { cn } from "@/lib/utils"
-import React from "react"
+import React, { useState } from "react"
 
-const productItems = [
+// Product menu organized by category
+const productCategories = [
   {
-    title: "AI Investment Memo Generation",
-    href: "/product/memo-generation",
-    description: "Generate professional investment memos in seconds with AI.",
-    icon: FileText,
+    title: "FIND INVESTORS",
+    items: [
+      {
+        title: "LP Database",
+        href: "/product/lp-database",
+        description: "150K+ investor profiles & mandates",
+        icon: Database,
+      },
+      {
+        title: "AI Matching",
+        href: "/product/ai-matching",
+        description: "Score & rank investor fit",
+        icon: CircleDot,
+      },
+    ],
   },
   {
-    title: "AI Due Diligence",
-    href: "/product/due-diligence",
-    description: "Streamline your due diligence process with AI-powered insights.",
-    icon: Search,
+    title: "REACH & ENGAGE",
+    items: [
+      {
+        title: "Cold Email",
+        href: "/product/cold-email",
+        description: "Personalized outreach sequences",
+        icon: Mail,
+      },
+      {
+        title: "Data Room",
+        href: "/product/data-room",
+        description: "Secure document sharing",
+        icon: FolderOpen,
+      },
+      {
+        title: "AI Q&A",
+        href: "/product/ai-qa",
+        description: "24/7 investor question handling",
+        icon: MessageSquare,
+      },
+    ],
+  },
+  {
+    title: "CLOSE DEALS",
+    items: [
+      {
+        title: "NDA Signing",
+        href: "/product/nda-signing",
+        description: "Gate access without manual chasing",
+        icon: FileSignature,
+      },
+      {
+        title: "LP Portal",
+        href: "/product/lp-portal",
+        description: "Branded investor experience",
+        icon: Building2,
+      },
+      {
+        title: "Commitment Tracking",
+        href: "/product/commitment-tracking",
+        description: "From soft-circle to hard commit",
+        icon: ChartLine,
+      },
+    ],
   },
 ]
+
+// Flat list for mobile menu
+const productItems = productCategories.flatMap((cat) => cat.items)
 
 const resourceItems = [
   {
@@ -55,6 +129,33 @@ const resourceItems = [
     description: "Complete guide for first-time fund managers.",
     icon: BookMarked,
   },
+  {
+    title: "Help Center",
+    href: "/help",
+    description: "Get support and answers to common questions.",
+    icon: HelpCircle,
+  },
+]
+
+const companyItems = [
+  {
+    title: "About Us",
+    href: "/company",
+    description: "Learn about our mission and team.",
+    icon: Users,
+  },
+  {
+    title: "News",
+    href: "/news",
+    description: "Latest updates and announcements.",
+    icon: Newspaper,
+  },
+  {
+    title: "Contact",
+    href: "/contact",
+    description: "Get in touch with our team.",
+    icon: Phone,
+  },
 ]
 
 interface NavigationProps {
@@ -62,12 +163,17 @@ interface NavigationProps {
 }
 
 export function Navigation({ currentPage }: NavigationProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [productExpanded, setProductExpanded] = useState(false)
+  const [resourcesExpanded, setResourcesExpanded] = useState(false)
+  const [companyExpanded, setCompanyExpanded] = useState(false)
+
   return (
     <nav className="sticky top-0 z-50 border-b border-[var(--cq-stroke-primary)] bg-background/80 backdrop-blur-lg">
       <div className="mx-auto max-w-6xl px-6">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-10">
-            <Link href="/">
+            <Link href="/" onClick={() => setMobileMenuOpen(false)}>
               <Image src="/cq-logo.svg" alt="CQ" width={48} height={48} />
             </Link>
             <div className="hidden md:flex items-center gap-6">
@@ -85,41 +191,55 @@ export function Navigation({ currentPage }: NavigationProps) {
                       Product
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
-                      <ul className="grid w-[400px] gap-3 p-4">
-                        <li>
-                          <NavigationMenuLink asChild>
-                            <Link
-                              href="/product"
-                              className="block select-none rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-[var(--cq-surface-secondary)] focus:bg-[var(--cq-surface-secondary)]"
-                            >
+                      <div className="w-[720px] p-6">
+                        {/* Product Overview Link */}
+                        <NavigationMenuLink asChild>
+                          <Link
+                            href="/product"
+                            className="flex items-center gap-4 select-none rounded-md p-3 mb-4 leading-none no-underline outline-none transition-colors hover:bg-[var(--cq-surface-secondary)] focus:bg-[var(--cq-surface-secondary)] border-b border-[var(--cq-stroke-primary)] pb-4"
+                          >
+                            <div>
                               <div className="text-sm font-medium leading-none mb-1">Product Overview</div>
                               <p className="text-sm leading-snug text-[var(--cq-text-secondary)]">
                                 Explore all CQ features and capabilities
                               </p>
-                            </Link>
-                          </NavigationMenuLink>
-                        </li>
-                        {productItems.map((item) => (
-                          <li key={item.href}>
-                            <NavigationMenuLink asChild>
-                              <Link
-                                href={item.href}
-                                className="flex items-start gap-3 select-none rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-[var(--cq-surface-secondary)] focus:bg-[var(--cq-surface-secondary)]"
-                              >
-                                <div className="mt-0.5 p-2 rounded-lg bg-[var(--cq-badge-blue)]">
-                                  <item.icon className="h-4 w-4 text-[var(--cq-button-primary)]" />
-                                </div>
-                                <div>
-                                  <div className="text-sm font-medium leading-none mb-1">{item.title}</div>
-                                  <p className="text-sm leading-snug text-[var(--cq-text-secondary)]">
-                                    {item.description}
-                                  </p>
-                                </div>
-                              </Link>
-                            </NavigationMenuLink>
-                          </li>
-                        ))}
-                      </ul>
+                            </div>
+                          </Link>
+                        </NavigationMenuLink>
+
+                        {/* Three Column Categories */}
+                        <div className="grid grid-cols-3 gap-8">
+                          {productCategories.map((category) => (
+                            <div key={category.title}>
+                              <h3 className="text-xs font-semibold tracking-wider text-[var(--cq-text-territory)] mb-4">
+                                {category.title}
+                              </h3>
+                              <ul className="space-y-1">
+                                {category.items.map((item) => (
+                                  <li key={item.title}>
+                                    <NavigationMenuLink asChild>
+                                      <Link
+                                        href={item.href}
+                                        className="flex items-start gap-3 select-none rounded-md p-2 leading-none no-underline outline-none transition-colors hover:bg-[var(--cq-surface-secondary)] focus:bg-[var(--cq-surface-secondary)]"
+                                      >
+                                        <div className="mt-0.5 p-1.5 rounded-md border border-[var(--cq-stroke-primary)] bg-background">
+                                          <item.icon className="h-4 w-4 text-[var(--cq-text-primary)]" />
+                                        </div>
+                                        <div>
+                                          <div className="text-sm font-medium leading-none mb-1">{item.title}</div>
+                                          <p className="text-xs leading-snug text-[var(--cq-text-secondary)]">
+                                            {item.description}
+                                          </p>
+                                        </div>
+                                      </Link>
+                                    </NavigationMenuLink>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     </NavigationMenuContent>
                   </NavigationMenuItem>
                 </NavigationMenuList>
@@ -151,83 +271,266 @@ export function Navigation({ currentPage }: NavigationProps) {
                       Resources
                     </NavigationMenuTrigger>
                     <NavigationMenuContent>
-                      <ul className="grid w-[400px] gap-3 p-4">
-                        <li>
-                          <NavigationMenuLink asChild>
-                            <Link
-                              href="/resources"
-                              className="block select-none rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-[var(--cq-surface-secondary)] focus:bg-[var(--cq-surface-secondary)]"
-                            >
+                      <div className="w-[400px] p-6">
+                        {/* Resources Overview Link */}
+                        <NavigationMenuLink asChild>
+                          <Link
+                            href="/resources"
+                            className="flex items-center gap-4 select-none rounded-md p-3 mb-4 leading-none no-underline outline-none transition-colors hover:bg-[var(--cq-surface-secondary)] focus:bg-[var(--cq-surface-secondary)] border-b border-[var(--cq-stroke-primary)] pb-4"
+                          >
+                            <div>
                               <div className="text-sm font-medium leading-none mb-1">Resources Overview</div>
                               <p className="text-sm leading-snug text-[var(--cq-text-secondary)]">
                                 Guides, templates, and best practices
                               </p>
-                            </Link>
-                          </NavigationMenuLink>
-                        </li>
-                        {resourceItems.map((item) => (
-                          <li key={item.href}>
-                            <NavigationMenuLink asChild>
-                              <Link
-                                href={item.href}
-                                className="flex items-start gap-3 select-none rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-[var(--cq-surface-secondary)] focus:bg-[var(--cq-surface-secondary)]"
-                              >
-                                <div className="mt-0.5 p-2 rounded-lg bg-[var(--cq-badge-blue)]">
-                                  <item.icon className="h-4 w-4 text-[var(--cq-button-primary)]" />
-                                </div>
-                                <div>
-                                  <div className="text-sm font-medium leading-none mb-1">{item.title}</div>
-                                  <p className="text-sm leading-snug text-[var(--cq-text-secondary)]">
-                                    {item.description}
-                                  </p>
-                                </div>
-                              </Link>
-                            </NavigationMenuLink>
-                          </li>
-                        ))}
-                      </ul>
+                            </div>
+                          </Link>
+                        </NavigationMenuLink>
+
+                        {/* Resource Items */}
+                        <ul className="space-y-1">
+                          {resourceItems.map((item) => (
+                            <li key={item.href}>
+                              <NavigationMenuLink asChild>
+                                <Link
+                                  href={item.href}
+                                  className="flex items-start gap-3 select-none rounded-md p-2 leading-none no-underline outline-none transition-colors hover:bg-[var(--cq-surface-secondary)] focus:bg-[var(--cq-surface-secondary)]"
+                                >
+                                  <div className="mt-0.5 p-1.5 rounded-md border border-[var(--cq-stroke-primary)] bg-background">
+                                    <item.icon className="h-4 w-4 text-[var(--cq-text-secondary)]" />
+                                  </div>
+                                  <div>
+                                    <div className="text-sm font-medium leading-none mb-1">{item.title}</div>
+                                    <p className="text-xs leading-snug text-[var(--cq-text-secondary)]">
+                                      {item.description}
+                                    </p>
+                                  </div>
+                                </Link>
+                              </NavigationMenuLink>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </NavigationMenuContent>
                   </NavigationMenuItem>
                 </NavigationMenuList>
               </NavigationMenu>
-              <Link
-                href="/company"
-                className={cn(
-                  "text-sm transition-colors",
-                  currentPage === "about"
-                    ? "text-[var(--cq-text-primary)] font-medium"
-                    : "text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)]"
-                )}
-              >
-                About Us
-              </Link>
-              <Link
-                href="/contact"
-                className={cn(
-                  "text-sm transition-colors",
-                  currentPage === "contact"
-                    ? "text-[var(--cq-text-primary)] font-medium"
-                    : "text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)]"
-                )}
-              >
-                Contact
-              </Link>
+              <NavigationMenu>
+                <NavigationMenuList>
+                  <NavigationMenuItem>
+                    <NavigationMenuTrigger
+                      className={cn(
+                        "text-sm bg-transparent hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent px-2 h-auto font-normal",
+                        currentPage === "about" || currentPage === "contact"
+                          ? "text-[var(--cq-text-primary)]"
+                          : "text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)]"
+                      )}
+                    >
+                      Company
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent>
+                      <div className="w-[300px] p-6">
+                        <ul className="space-y-1">
+                          {companyItems.map((item) => (
+                            <li key={item.href}>
+                              <NavigationMenuLink asChild>
+                                <Link
+                                  href={item.href}
+                                  className="flex items-start gap-3 select-none rounded-md p-2 leading-none no-underline outline-none transition-colors hover:bg-[var(--cq-surface-secondary)] focus:bg-[var(--cq-surface-secondary)]"
+                                >
+                                  <div className="mt-0.5 p-1.5 rounded-md border border-[var(--cq-stroke-primary)] bg-background">
+                                    <item.icon className="h-4 w-4 text-[var(--cq-text-secondary)]" />
+                                  </div>
+                                  <div>
+                                    <div className="text-sm font-medium leading-none mb-1">{item.title}</div>
+                                    <p className="text-xs leading-snug text-[var(--cq-text-secondary)]">
+                                      {item.description}
+                                    </p>
+                                  </div>
+                                </Link>
+                              </NavigationMenuLink>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <Button variant="ghost" size="sm" className="text-sm" asChild>
+            <Button variant="ghost" size="sm" className="text-sm hidden sm:inline-flex" asChild>
               <Link href="https://app.capq.ai/home/" target="_blank" rel="noopener noreferrer">
                 Log in
               </Link>
             </Button>
-            <Button size="sm" className="text-sm bg-[var(--cq-button-black)] hover:bg-[var(--cq-button-black)]/90" asChild>
+            <Button size="sm" className="text-sm bg-[var(--cq-button-black)] hover:bg-[var(--cq-button-black)]/90 hidden sm:inline-flex" asChild>
               <Link href="/contact">
                 Book a demo
               </Link>
             </Button>
+            {/* Mobile menu button */}
+            <button
+              className="md:hidden p-2 -mr-2"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            >
+              {mobileMenuOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-[var(--cq-stroke-primary)] bg-background">
+          <div className="px-6 py-4 space-y-1">
+            {/* Product Section */}
+            <div>
+              <button
+                className="flex items-center justify-between w-full py-3 text-left"
+                onClick={() => setProductExpanded(!productExpanded)}
+              >
+                <span className={cn(
+                  "text-base font-medium",
+                  currentPage === "product" ? "text-[var(--cq-text-primary)]" : "text-[var(--cq-text-secondary)]"
+                )}>
+                  Product
+                </span>
+                <ChevronDown className={cn(
+                  "w-5 h-5 text-[var(--cq-text-territory)] transition-transform",
+                  productExpanded && "rotate-180"
+                )} />
+              </button>
+              {productExpanded && (
+                <div className="pl-4 pb-2 space-y-1">
+                  <Link
+                    href="/product"
+                    className="block py-2.5 text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)]"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Product Overview
+                  </Link>
+                  {productItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="block py-2.5 text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)]"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.title}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Pricing */}
+            <Link
+              href="/pricing"
+              className={cn(
+                "block py-3 text-base font-medium",
+                currentPage === "pricing" ? "text-[var(--cq-text-primary)]" : "text-[var(--cq-text-secondary)]"
+              )}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Pricing
+            </Link>
+
+            {/* Resources Section */}
+            <div>
+              <button
+                className="flex items-center justify-between w-full py-3 text-left"
+                onClick={() => setResourcesExpanded(!resourcesExpanded)}
+              >
+                <span className={cn(
+                  "text-base font-medium",
+                  currentPage === "resources" ? "text-[var(--cq-text-primary)]" : "text-[var(--cq-text-secondary)]"
+                )}>
+                  Resources
+                </span>
+                <ChevronDown className={cn(
+                  "w-5 h-5 text-[var(--cq-text-territory)] transition-transform",
+                  resourcesExpanded && "rotate-180"
+                )} />
+              </button>
+              {resourcesExpanded && (
+                <div className="pl-4 pb-2 space-y-1">
+                  <Link
+                    href="/resources"
+                    className="block py-2.5 text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)]"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Resources Overview
+                  </Link>
+                  {resourceItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="block py-2.5 text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)]"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.title}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Company Section */}
+            <div>
+              <button
+                className="flex items-center justify-between w-full py-3 text-left"
+                onClick={() => setCompanyExpanded(!companyExpanded)}
+              >
+                <span className={cn(
+                  "text-base font-medium",
+                  currentPage === "about" || currentPage === "contact" ? "text-[var(--cq-text-primary)]" : "text-[var(--cq-text-secondary)]"
+                )}>
+                  Company
+                </span>
+                <ChevronDown className={cn(
+                  "w-5 h-5 text-[var(--cq-text-territory)] transition-transform",
+                  companyExpanded && "rotate-180"
+                )} />
+              </button>
+              {companyExpanded && (
+                <div className="pl-4 pb-2 space-y-1">
+                  {companyItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="block py-2.5 text-sm text-[var(--cq-text-secondary)] hover:text-[var(--cq-text-primary)]"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.title}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Mobile CTA buttons */}
+            <div className="pt-4 space-y-3 border-t border-[var(--cq-stroke-primary)] mt-2">
+              <Button variant="outline" className="w-full justify-center" asChild>
+                <Link href="https://app.capq.ai/home/" target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)}>
+                  Log in
+                </Link>
+              </Button>
+              <Button className="w-full justify-center bg-[var(--cq-button-black)] hover:bg-[var(--cq-button-black)]/90" asChild>
+                <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
+                  Book a demo
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </nav>
   )
 }
